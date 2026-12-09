@@ -130,7 +130,7 @@ On Linux the credentials end up in `~/.claude/.credentials.json` with file mode 
 
 ## Installing it on a server in one go
 
-If the Linux machine is a fresh Ubuntu VPS, [claude-code-vps](/guide/getting-started) does the install for you, together with a sudo user, key-only SSH, ufw, tmux, Docker, Chrome and an optional KDE desktop over RDP:
+If the Linux machine is a fresh Ubuntu VPS, [claude-code-vps](/guide/getting-started) does the install for you, together with a sudo user, key-only SSH, ufw, tmux, Docker, [Chrome](/blog/install-chrome-ubuntu-server) and an optional KDE desktop over RDP:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/halitsever/claude-code-vps/main/install.sh | sudo bash
