@@ -43,6 +43,12 @@ const BLOG: [string, string][] = [
   ["claude-code-settings-json", "Claude Code settings.json"],
   ["claude-code-resume-session", "Resume a session"],
 ];
+/** Blog posts carry their own cover from docs/public/blog/covers, every other page the site card. */
+function coverOf(url: string) {
+  const slug = url.match(/\/blog\/([^/]+?)(?:\.html)?$/)?.[1];
+  return slug ? `${siteUrl}blog/covers/${slug}.jpg` : siteUrl + "og.png";
+}
+
 const EN_ONLY = (path: string) => path === "blog/" || path.startsWith("blog/") || path === "claude-code-on-your-phone";
 
 function sidebar(prefix: string, t: Labels): DefaultTheme.SidebarItem[] {
@@ -124,11 +130,7 @@ export default defineConfig({
     ],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: siteName }],
-    ["meta", { property: "og:image", content: siteUrl + "og.png" }],
-    ["meta", { property: "og:image:width", content: "1200" }],
-    ["meta", { property: "og:image:height", content: "630" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: siteUrl + "og.png" }],
   ],
 
   /** Canonical, hreflang, Open Graph and JSON-LD per page, so each language ranks on its own URL. */
@@ -147,6 +149,10 @@ export default defineConfig({
       ["meta", { property: "og:title", content: fullTitle }],
       ["meta", { property: "og:description", content: desc }],
       ["meta", { property: "og:locale", content: LOCALES[locale].og }],
+      ["meta", { property: "og:image", content: coverOf(url) }],
+      ["meta", { property: "og:image:width", content: coverOf(url).endsWith(".jpg") ? "1280" : "1200" }],
+      ["meta", { property: "og:image:height", content: coverOf(url).endsWith(".jpg") ? "720" : "630" }],
+      ["meta", { name: "twitter:image", content: coverOf(url) }],
       ["meta", { name: "twitter:title", content: fullTitle }],
       ["meta", { name: "twitter:description", content: desc }],
     ];
@@ -190,7 +196,7 @@ export default defineConfig({
           inLanguage: "en-US",
           url,
           mainEntityOfPage: url,
-          image: siteUrl + "og.png",
+          image: coverOf(url),
           datePublished: pageData.frontmatter.date,
           dateModified: pageData.lastUpdated ? new Date(pageData.lastUpdated).toISOString() : pageData.frontmatter.date,
           author: { "@type": "Person", name: "Halit Sever", url: "https://halit.org" },
