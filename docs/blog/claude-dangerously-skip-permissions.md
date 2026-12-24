@@ -1,7 +1,7 @@
 ---
-title: "claude --dangerously-skip-permissions, Explained"
+title: "claude --dangerously-skip-permissions: Default, VS Code, Root Error"
 titleTemplate: false
-description: "What claude --dangerously-skip-permissions does, what still asks for approval, why it refuses to run as root, and where it is reasonable to use it."
+description: "What claude --dangerously-skip-permissions skips, how to make it the default or use it in VS Code, how to turn it off, and the root/sudo error."
 date: 2026-11-28
 faq:
   - q: "What does claude --dangerously-skip-permissions do?"
@@ -10,6 +10,12 @@ faq:
     a: "No. Deny rules still block, explicit ask rules still prompt, and removals of critical paths such as your home directory are still checked. In a claude -p run those prompts become denials."
   - q: "Why does it say it cannot be used with root/sudo privileges?"
     a: "On Linux and macOS Claude Code refuses bypassPermissions when it runs as root or under sudo, unless it detects a recognized sandbox. Run it as a normal user, or inside a dev container that uses a non-root user."
+  - q: "How do I make --dangerously-skip-permissions the default?"
+    a: "Set permissions.defaultMode to bypassPermissions in ~/.claude/settings.json. The value is ignored in a project's .claude/settings.json or .claude/settings.local.json, and the session then starts in Manual mode. A shell alias for the flag works too."
+  - q: "How do I use --dangerously-skip-permissions in VS Code?"
+    a: "Turn on claudeCode.allowDangerouslySkipPermissions in VS Code's user settings. Bypass permissions then appears in the mode selector, and claudeCode.initialPermissionMode set to bypassPermissions starts new conversations in it."
+  - q: "How do I turn bypass permissions off?"
+    a: "Press Shift+Tab to move to another mode, or start a new session without the flag. If you set defaultMode, remove it. An administrator can block the mode with permissions.disableBypassPermissionsMode set to disable in managed settings."
   - q: "Is there a safer way to get fewer prompts?"
     a: "Yes. Allow rules in settings.json pre-approve the commands you trust, acceptEdits mode accepts file edits, and auto mode lets a classifier review actions instead of you. Anthropic suggests auto mode over bypassPermissions when you want fewer prompts with safety checks."
 ---
@@ -18,7 +24,7 @@ faq:
 
 <p class="post-meta">Halit Sever · 28 November 2026</p>
 
-`--dangerously-skip-permissions` is the flag people reach for after the tenth "Do you want to proceed?" prompt. It does what the name says, with a few exceptions that matter, and the name is honest about the risk. This post covers what the flag changes, what it leaves in place, the root error you may hit on a server, and where it makes sense to use it. Facts come from Anthropic's [permission modes](https://code.claude.com/docs/en/permission-modes) page and `claude --help` on Claude Code 2.1.326.
+`--dangerously-skip-permissions` is the flag people reach for after the tenth "Do you want to proceed?" prompt. It does what the name says, with a few exceptions that matter, and the name is honest about the risk. This post covers what the flag changes and what it leaves in place, how to make it the default or use it in VS Code, how to turn it off, the root error you may hit on a server, and where it makes sense to use it. Facts come from Anthropic's [permission modes](https://code.claude.com/docs/en/permission-modes) page and `claude --help` on Claude Code 2.1.326.
 
 ## What the flag does
 
@@ -34,7 +40,7 @@ In this mode tool calls run straight away. Shell commands, file edits and web fe
 
 `claude --help` describes it in one line: "Bypass all permission checks. Recommended only for sandboxes with no internet access."
 
-The first time you start an interactive session this way, Claude Code shows a warning that asks you to accept responsibility. Accepting writes `"skipDangerousModePermissionPrompt": true` into `~/.claude/settings.json`, and later sessions skip the dialog. Declining exits.
+The first time you start an interactive session this way, Claude Code shows a warning that asks you to accept responsibility. Accepting writes `"skipDangerousModePermissionPrompt": true` into `~/.claude/settings.json`, and later sessions skip the dialog. Declining exits. When it is on, the status bar reads `bypass permissions on`.
 
 ## What still asks
 
@@ -49,21 +55,59 @@ In a `claude -p` run there is nobody to answer, so the few calls that would stil
 
 What it does not give you is any protection against prompt injection. If a web page or a file Claude reads tells it to do something, nothing stands between that instruction and your shell.
 
-## Turning it on without starting in it
+## Turn it on: flag, alias or settings.json
 
-You cannot switch an ordinary session into bypass mode with Shift+Tab. It has to be allowed at launch. If you want it available but not active, use the sibling flag:
+You cannot switch an ordinary session into bypass mode with Shift+Tab. It has to be allowed at launch, and there are four ways to do that.
+
+**The flag, every time.** Many people call this "YOLO mode" and keep it behind an alias:
+
+```bash
+alias yolo='claude --dangerously-skip-permissions'
+```
+
+**Available, not active.** The sibling flag starts the session in your normal mode and adds `bypassPermissions` to the Shift+Tab cycle, right after plan mode:
 
 ```bash
 claude --allow-dangerously-skip-permissions
 ```
 
-The session starts in your normal mode, and `bypassPermissions` joins the Shift+Tab cycle for when you want it. To make it the default, set `permissions.defaultMode` to `"bypassPermissions"` in a settings file.
+**The default, from your user settings.** Put `defaultMode` in `~/.claude/settings.json`:
 
-For a one-off unattended run, the docs pair it with print mode:
+```json
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  }
+}
+```
+
+This has to go in the user file, a file passed with `--settings`, or managed settings. In a project's `.claude/settings.json` or `.claude/settings.local.json` the value does not take effect, so a repository cannot switch your checks off by committing a settings file. If that is the only place it is set, the session starts in Manual mode. [Claude Code settings.json](/blog/claude-code-settings-json) covers the files and which one wins.
+
+**One unattended run.** The docs pair it with print mode:
 
 ```bash
 claude -p "run the tests and fix what fails" --dangerously-skip-permissions
 ```
+
+A resumed session does not keep bypass mode. `claude --resume` comes back in your normal starting mode, and you pass the flag again if you want it.
+
+## In VS Code, JetBrains and the desktop app
+
+The VS Code chat panel has no command line to pass the flag on. It has two settings instead, both found by searching VS Code's settings:
+
+- `claudeCode.allowDangerouslySkipPermissions` adds Bypass permissions to the mode selector. It is off by default.
+- `claudeCode.initialPermissionMode` is the mode new conversations start in. `bypassPermissions` works there only with the first setting on.
+
+Set them in your user settings. The extension ignores a workspace value for `initialPermissionMode`, and without the allow setting a `bypassPermissions` default from `~/.claude/settings.json` starts the conversation in Manual mode. Picking Bypass permissions from the mode selector applies to that conversation only. In a Remote SSH, WSL or dev container window, use VS Code's remote settings. That is where a claude-code-vps server comes in when you connect to it with [Remote SSH](/blog/claude-code-ssh).
+
+The JetBrains plugin runs Claude Code in the IDE terminal, so the flag and Shift+Tab work as in any terminal. The desktop app has an "Allow bypass permissions mode" toggle in its settings on Pro, Max and Ultra plans. On Team and Enterprise plans the organization's policy decides.
+
+## Turn it off
+
+- **For now:** press Shift+Tab. The cycle moves on to the next mode.
+- **For good:** start sessions without the flag, remove the alias, and delete `defaultMode` from `~/.claude/settings.json` if you set it.
+- **The first-run warning:** accepting it wrote `"skipDangerousModePermissionPrompt": true` to `~/.claude/settings.json`. Remove the key, or set it to `false`, to see the warning again.
+- **For a whole team:** an administrator can set `permissions.disableBypassPermissionsMode` to `"disable"` in managed settings, and nobody on those machines can enter the mode.
 
 ## "cannot be used with root/sudo privileges"
 

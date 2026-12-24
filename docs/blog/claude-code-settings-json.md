@@ -117,7 +117,7 @@ The file in the repository also sets `skipWorkflowUsageWarning`. It is the owner
 | `autoUpdatesChannel` | `latest` or `stable`; see [How to update Claude Code](/blog/update-claude-code) |
 | `cleanupPeriodDays` | Days to keep session transcripts, 30 by default |
 
-The [settings reference](https://code.claude.com/docs/en/settings-reference) lists every key with its scope. Some keys only work from certain files: for example, `"defaultMode": "auto"` does not take effect from a project's `.claude/settings.json`, only from your user file.
+The [settings reference](https://code.claude.com/docs/en/settings-reference) lists every key with its scope. Some keys only work from certain files: for example, `"defaultMode": "auto"` does not take effect from a project's `.claude/settings.json`, only from your user file. The same goes for `"bypassPermissions"`, covered in [claude --dangerously-skip-permissions](/blog/claude-dangerously-skip-permissions).
 
 ## Keeping one settings.json on several machines
 
