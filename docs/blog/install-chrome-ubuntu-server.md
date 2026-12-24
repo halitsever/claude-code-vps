@@ -20,7 +20,7 @@ faq:
     a: "Two files in /etc/apt/sources.list.d point at dl.google.com, usually google-chrome.sources from the package and a file you added by hand from an older guide. Keep google-chrome.sources and delete the other one."
 ---
 
-# Getting Google Chrome onto Ubuntu, desktop or server
+# How to install Google Chrome on Ubuntu 26.04 and 24.04
 
 <p class="post-meta">Halit Sever · 28 November 2026, updated 9 December 2026</p>
 
