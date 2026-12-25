@@ -16,6 +16,10 @@ faq:
     a: "Turn on claudeCode.allowDangerouslySkipPermissions in VS Code's user settings. Bypass permissions then appears in the mode selector, and claudeCode.initialPermissionMode set to bypassPermissions starts new conversations in it."
   - q: "How do I turn bypass permissions off?"
     a: "Press Shift+Tab to move to another mode, or start a new session without the flag. If you set defaultMode, remove it. An administrator can block the mode with permissions.disableBypassPermissionsMode set to disable in managed settings."
+  - q: "Does Codex have --dangerously-skip-permissions?"
+    a: "Not under that name. The Codex CLI flag is --dangerously-bypass-approvals-and-sandbox, or --yolo for short. It drops the approval prompts and the sandbox together. To drop only the prompts, use --ask-for-approval never and keep a sandbox mode."
+  - q: "Does Antigravity have --dangerously-skip-permissions?"
+    a: "Yes. The Antigravity CLI takes agy --dangerously-skip-permissions for one session. The lasting version is toolPermission set to always-proceed in ~/.gemini/antigravity-cli/settings.json. Deny rules still block."
   - q: "Is there a safer way to get fewer prompts?"
     a: "Yes. Allow rules in settings.json pre-approve the commands you trust, acceptEdits mode accepts file edits, and auto mode lets a classifier review actions instead of you. Anthropic suggests auto mode over bypassPermissions when you want fewer prompts with safety checks."
 ---
@@ -24,7 +28,7 @@ faq:
 
 <p class="post-meta">Halit Sever · 28 November 2026</p>
 
-`--dangerously-skip-permissions` is the flag people reach for after the tenth "Do you want to proceed?" prompt. It does what the name says, with a few exceptions that matter, and the name is honest about the risk. This post covers what the flag changes and what it leaves in place, how to make it the default or use it in VS Code, how to turn it off, the root error you may hit on a server, and where it makes sense to use it. Facts come from Anthropic's [permission modes](https://code.claude.com/docs/en/permission-modes) page and `claude --help` on Claude Code 2.1.326.
+`--dangerously-skip-permissions` is the flag people reach for after the tenth "Do you want to proceed?" prompt. It does what the name says, with a few exceptions that matter, and the name is honest about the risk. This post covers what the flag changes and what it leaves in place, how to make it the default or use it in VS Code, how to turn it off, the root error you may hit on a server, where it makes sense to use it, and what the same switch is called in Codex and Antigravity. Facts come from Anthropic's [permission modes](https://code.claude.com/docs/en/permission-modes) page and `claude --help` on Claude Code 2.1.326.
 
 ## What the flag does
 
@@ -130,6 +134,61 @@ A VPS is a separate machine, so it keeps the agent away from your laptop's files
 - A mistake still costs you the server's state, even if your laptop is fine.
 
 If you do use bypass mode on a server, scope what it can reach: a fine-grained GitHub token limited to the repositories you work on, no production credentials on the box, and a snapshot or backup you can roll back to. For full isolation, Anthropic's [dev container](https://code.claude.com/docs/en/devcontainer) setup runs Claude Code as a non-root user behind a firewall that only allows the domains it needs.
+
+## The same switch in Codex and Antigravity
+
+People carry the flag name from one agent to the next, and it does not always exist there. Checked against OpenAI's and Google's docs on 25 December 2026:
+
+| | Skip prompts for one session | Make it the default |
+| --- | --- | --- |
+| Claude Code | `claude --dangerously-skip-permissions` | `permissions.defaultMode: "bypassPermissions"` |
+| Codex CLI | `codex --yolo` | `approval_policy` and `sandbox_mode` in `config.toml` |
+| Antigravity CLI | `agy --dangerously-skip-permissions` | `toolPermission: "always-proceed"` |
+
+### Codex: dangerously skip permissions is --yolo
+
+Codex has no flag with Claude Code's name. The long form is `--dangerously-bypass-approvals-and-sandbox`, and `--yolo` is its short form:
+
+```bash
+codex --dangerously-bypass-approvals-and-sandbox
+# same thing:
+codex --yolo
+```
+
+It switches off two things at once. Codex normally runs commands inside a sandbox with network access off, and this flag removes that sandbox along with the prompts. If the prompts are all you want gone, keep the sandbox:
+
+```bash
+codex --sandbox workspace-write --ask-for-approval never
+```
+
+Codex then works inside your project folder without asking, and what the sandbox does not allow fails instead of prompting. The same choice as a default goes in `~/.codex/config.toml`:
+
+```toml
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+```
+
+With `sandbox_mode = "danger-full-access"` in place of `workspace-write` you get the `--yolo` behaviour in every session. OpenAI's [approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) page marks full access as not recommended. Older guides mention `approval_policy = "untrusted"`: Codex no longer supports it, and a config that still has it can keep Codex from starting.
+
+### Antigravity: agy --dangerously-skip-permissions
+
+Google's Antigravity CLI uses the same flag name as Claude Code, and it applies to the session you start:
+
+```bash
+agy --dangerously-skip-permissions
+```
+
+The setting behind it is Tool Permission. You can change it with `/config`, or in `~/.gemini/antigravity-cli/settings.json`:
+
+```json
+{
+  "toolPermission": "always-proceed"
+}
+```
+
+The [settings page](https://antigravity.google/docs/settings/) lists four values: `request-review` is the default and asks first, `proceed-in-sandbox` runs terminal commands without asking only inside the sandbox, `strict` asks before everything including file reads, and `always-proceed` runs without prompting. Deny rules block in every one of them, as they do in Claude Code. In the desktop app the matching preset is called Turbo, which also turns the terminal sandbox off.
+
+If you want fewer prompts and still want something between the agent and your machine, `proceed-in-sandbox` is the one to try first.
 
 ## Fewer prompts without bypass
 

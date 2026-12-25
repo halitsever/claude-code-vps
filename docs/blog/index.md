@@ -43,7 +43,7 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
   </li>
   <li>
     <a href="./claude-dangerously-skip-permissions">claude --dangerously-skip-permissions: default, VS Code, root error</a>
-    <p>What bypass mode skips, making it the default, the VS Code settings, turning it off and the root error.</p>
+    <p>What bypass mode skips, making it the default, the VS Code settings, turning it off, the root error, and the same switch in Codex and Antigravity.</p>
   </li>
   <li>
     <a href="./claude-code-stop-asking-permission">How to make Claude Code stop asking for permission</a>
