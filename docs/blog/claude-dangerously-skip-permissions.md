@@ -145,9 +145,9 @@ People carry the flag name from one agent to the next, and it does not always ex
 | Codex CLI | `codex --yolo` | `approval_policy` and `sandbox_mode` in `config.toml` |
 | Antigravity CLI | `agy --dangerously-skip-permissions` | `toolPermission: "always-proceed"` |
 
-### Codex: dangerously skip permissions is --yolo
+### Codex CLI YOLO mode: codex --yolo
 
-Codex has no flag with Claude Code's name. The long form is `--dangerously-bypass-approvals-and-sandbox`, and `--yolo` is its short form:
+Codex has no `--dangerously-skip-permissions`. Its version is usually called YOLO mode. The long form is `--dangerously-bypass-approvals-and-sandbox`, and `--yolo` is its short form:
 
 ```bash
 codex --dangerously-bypass-approvals-and-sandbox
