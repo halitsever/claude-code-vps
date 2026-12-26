@@ -1,0 +1,20 @@
+.limit { margin: 24px 0; padding: 20px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
+.limit-label { display: block; padding: 0; font-size: 15px; font-weight: 600; }
+.limit textarea { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--vp-c-border); border-radius: 8px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font: 14px/1.6 var(--vp-font-family-mono); }
+.limit-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.limit button, .limit-opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--vp-c-border); border-radius: 8px; color: var(--vp-c-text-1); font-size: 14px; }
+.limit button:hover { border-color: var(--vp-c-brand-1); }
+.limit fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 20px 0 0; padding: 0; border: 0; }
+.limit legend { margin-bottom: 8px; }
+.limit-opt { position: relative; cursor: pointer; }
+.limit-opt input { position: absolute; opacity: 0; }
+.limit-opt input:checked + span { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.limit textarea:focus-visible, .limit button:focus-visible, .limit-opt input:focus-visible + span { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+.limit-out { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--vp-c-divider); }
+.limit-out p { margin: 0 0 8px; }
+.limit-out .limit-name { font-size: 20px; font-weight: 600; }
+.limit-out ul { margin: 8px 0 0; }
+.limit-out strong.yes { color: var(--vp-c-green-1); }
+.limit-out strong.pick { color: var(--vp-c-yellow-1); }
+.limit-out strong.no { color: var(--vp-c-red-1); }
+@media (max-width: 640px) { .limit { padding: 14px; } }
