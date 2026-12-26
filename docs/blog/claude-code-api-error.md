@@ -158,6 +158,7 @@ Sources: Anthropic's [error reference](https://code.claude.com/docs/en/errors) a
 
 ## Related
 
+- [Claude Code login on a server](/blog/claude-code-login): for 401 errors and logins that keep expiring
 - [Auto resume after a limit reset](/blog/claude-code-auto-resume-after-limit): when the message has a reset time
 - [Resume a Claude Code session](/blog/claude-code-resume-session): get the conversation back after you closed it
 - [Update Claude Code](/blog/update-claude-code): several of these errors are fixed in newer versions

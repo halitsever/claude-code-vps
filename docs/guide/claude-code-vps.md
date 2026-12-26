@@ -1,6 +1,6 @@
 ---
 title: "How to run Claude Code on a VPS"
-description: "Step-by-step guide to running Claude Code on an Ubuntu VPS. Secure SSH, tmux sessions that never die, phone notifications and a full KDE Plasma desktop over RDP."
+description: "Step-by-step guide to running Claude Code on an Ubuntu VPS. Secure SSH, tmux sessions that never die, phone notifications and a KDE desktop over RDP."
 ---
 
 # Run Claude Code on a VPS, step by step
@@ -104,7 +104,7 @@ There is no browser on the server, and you don't need one:
 claude
 ```
 
-Claude Code prints a URL. Open it on your own computer or phone, approve, and paste the code back into the terminal. The session is stored in `~/.claude` on the server.
+Claude Code prints a URL. Open it on your own computer or phone, approve, and paste the code back into the terminal. The session is stored in `~/.claude` on the server. If it fails or keeps logging you out, see [Claude Code login on a server](/blog/claude-code-login).
 
 With an Anthropic API key instead of a Pro or Max plan, put it in your shell profile:
 
