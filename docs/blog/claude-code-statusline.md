@@ -74,6 +74,8 @@ Outside a git repository and before the first response, the branch and context p
 
 ## Show usage limits
 
+Already stopped by one? See [auto resume after a limit reset](/blog/claude-code-auto-resume-after-limit).
+
 The most searched version of this is a status line that shows usage. On claude.ai Pro, Max and Ultra plans the input includes:
 
 | Field | Meaning |

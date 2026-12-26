@@ -42,6 +42,7 @@ const BLOG: [string, string][] = [
   ["claude-code-statusline", "Claude Code statusline"],
   ["claude-code-settings-json", "Claude Code settings.json"],
   ["claude-code-resume-session", "Resume a session"],
+  ["claude-code-auto-resume-after-limit", "Auto resume after a limit"],
 ];
 const EN_ONLY = (path: string) => path === "blog/" || path.startsWith("blog/") || path === "claude-code-on-your-phone";
 
