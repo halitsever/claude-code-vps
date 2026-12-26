@@ -74,6 +74,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Paste the error, see whose side it is on, and what to do about it.</p>
   </li>
   <li>
+    <a href="./claude-code-login">Claude Code login on a server: fix errors and stop logouts</a>
+    <p>Log in without a browser, find out why it keeps logging you out, and give scripts a token that lasts a year.</p>
+  </li>
+  <li>
     <a href="./claude-code-new-line">New line in Claude Code, and how to fix Shift+Enter</a>
     <p>Ctrl+J works everywhere. Pick your terminal for Shift+Enter, with VS Code, tmux and a swap of the two keys.</p>
   </li>

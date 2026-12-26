@@ -15,7 +15,7 @@ tmux new -s claude
 claude
 ```
 
-Claude Code prints a login link. Open it in your own browser, approve, and paste the code back. The credentials stay in `~/.claude` on the server.
+Claude Code prints a login link. Open it in your own browser, approve, and paste the code back. The credentials stay in `~/.claude` on the server. Trouble? See [login problems on a server](/blog/claude-code-login).
 
 Prefer an API key? Export it before starting:
 
