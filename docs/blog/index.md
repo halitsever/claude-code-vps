@@ -73,4 +73,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <a href="./claude-code-api-error">Claude Code API error: 500, 529, 400, 401 and 429</a>
     <p>Paste the error, see whose side it is on, and what to do about it.</p>
   </li>
+  <li>
+    <a href="./claude-code-new-line">New line in Claude Code, and how to fix Shift+Enter</a>
+    <p>Ctrl+J works everywhere. Pick your terminal for Shift+Enter, with VS Code, tmux and a swap of the two keys.</p>
+  </li>
 </ul>
