@@ -4,6 +4,7 @@ import Landing from "./components/Landing.vue";
 import Faq from "./components/Faq.vue";
 import ApiError from "./components/ApiError.vue";
 import LimitMessage from "./components/LimitMessage.vue";
+import NewLine from "./components/NewLine.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -14,5 +15,6 @@ export default {
     app.component("Faq", Faq);
     app.component("ApiError", ApiError);
     app.component("LimitMessage", LimitMessage);
+    app.component("NewLine", NewLine);
   },
 } satisfies Theme;

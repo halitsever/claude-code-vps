@@ -91,7 +91,7 @@ set -s extended-keys on
 set -as terminal-features 'xterm*:extkeys'
 ```
 
-Without them, Shift+Enter submits the prompt inside tmux instead of adding a new line.
+Without them, Shift+Enter submits the prompt inside tmux instead of adding a [new line](/blog/claude-code-new-line).
 
 ## 5. Reaching dev servers
 

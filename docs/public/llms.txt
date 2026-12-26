@@ -34,6 +34,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [Resume a Claude Code session](https://projects.halit.org/claude-code-vps/blog/claude-code-resume-session): --continue, --resume, /resume and transcripts
 - [Claude Code auto resume after a limit reset](https://projects.halit.org/claude-code-vps/blog/claude-code-auto-resume-after-limit): what each limit message means, when the session continues by itself, and CLAUDE_CODE_RETRY_WATCHDOG for claude -p
 - [Claude Code API error](https://projects.halit.org/claude-code-vps/blog/claude-code-api-error): what 500, 529, 400, 401, 403, 429, connection errors and stream idle timeout mean, how often Claude Code retries, and the fix for each
+- [New line in Claude Code](https://projects.halit.org/claude-code-vps/blog/claude-code-new-line): Ctrl+J, Shift+Enter per terminal, VS Code, tmux and SSH, a tested table of key signals, and swapping Enter with Shift+Enter
 
 ## Optional
 
