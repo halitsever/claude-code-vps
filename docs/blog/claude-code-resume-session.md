@@ -85,6 +85,10 @@ Sessions started with `claude -p` or the Agent SDK stay out of the picker and ou
 claude -p --resume <session-id> --output-format json "summarize what we changed" | jq -r '.result'
 ```
 
+## Stopped by a usage limit?
+
+If the session is still open, you may not have to resume anything: Claude Code waits and continues after the reset. [Auto resume after a limit reset](/blog/claude-code-auto-resume-after-limit) lists when it does, and what to set for `claude -p`.
+
 ## Where sessions are stored
 
 Transcripts are JSONL files at `~/.claude/projects/<project>/<session-id>.jsonl`, where `<project>` is the working directory path with non-alphanumeric characters replaced by `-`. The format is internal and changes between versions, so use `/export` or the script interfaces above rather than parsing the files.

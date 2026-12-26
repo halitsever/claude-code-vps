@@ -65,4 +65,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <a href="./claude-code-resume-session">How to resume a Claude Code session</a>
     <p>--continue, --resume, /resume, session names and where transcripts live.</p>
   </li>
+  <li>
+    <a href="./claude-code-auto-resume-after-limit">Claude Code auto resume after a limit reset</a>
+    <p>Which limit you hit, when Claude Code continues by itself, and how to make claude -p wait on a server.</p>
+  </li>
 </ul>
