@@ -122,6 +122,8 @@ tmux attach -t work
 | `Server is temporarily limiting requests` | Nothing of yours | Try again in a minute |
 | `Request rejected (429)` | API key, gateway or provider | Check `/status`, run fewer agents |
 
+For errors such as 500, 529 or 401, see [Claude Code API errors](/blog/claude-code-api-error).
+
 A forgotten `ANTHROPIC_API_KEY` in your shell is a common reason for the last one on a machine that should use a subscription.
 
 Your own numbers are in `/usage`. To see them before you hit the wall, put them in the [statusline](/blog/claude-code-statusline).

@@ -69,4 +69,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <a href="./claude-code-auto-resume-after-limit">Claude Code auto resume after a limit reset</a>
     <p>Which limit you hit, when Claude Code continues by itself, and how to make claude -p wait on a server.</p>
   </li>
+  <li>
+    <a href="./claude-code-api-error">Claude Code API error: 500, 529, 400, 401 and 429</a>
+    <p>Paste the error, see whose side it is on, and what to do about it.</p>
+  </li>
 </ul>
