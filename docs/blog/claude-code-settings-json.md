@@ -129,6 +129,7 @@ If you run Claude Code on a laptop and a server, the user file is the one to kee
 
 ## Related
 
+- [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [How to make Claude Code stop asking for permission](/blog/claude-code-stop-asking-permission): permission rules in practice
 - [Claude Code statusline](/blog/claude-code-statusline): the `statusLine` block
 - [How to update Claude Code](/blog/update-claude-code): update channel and pinning

@@ -1,9 +1,11 @@
 ---
-title: "Install Google Chrome on Ubuntu 24.04 and 26.04 from the Terminal"
+title: "Install Google Chrome on Ubuntu 26.04 and 24.04 (Terminal)"
 titleTemplate: false
-description: "Install Google Chrome on Ubuntu 24.04 or 26.04 from the terminal, desktop or server, amd64 or arm64. Then update, reinstall, fix apt errors or remove it."
+description: "Install Google Chrome on Ubuntu 26.04 or 24.04 with two commands, on amd64 or arm64. Checked against the 26.04 archive. Plus updates, apt errors and removal."
 date: 2026-11-28
 faq:
+  - q: "Does Google Chrome work on Ubuntu 26.04?"
+    a: "Yes. The same .deb installs on 26.04 and 24.04. All 30 packages that Chrome 159 depends on are in the 26.04 archive, checked on 27 December 2026, so apt can install it without extra repositories."
   - q: "Is Google Chrome in Ubuntu's own repositories?"
     a: "No. Chrome comes from Google's apt repository at dl.google.com. Ubuntu's chromium-browser package installs Chromium as a snap, which is a different browser build."
   - q: "How do I install Chrome on Ubuntu from the terminal?"
@@ -11,7 +13,7 @@ faq:
   - q: "Can I install Chrome on Ubuntu Server without a desktop?"
     a: "Yes. The google-chrome-stable package installs on a server without a desktop and runs with --headless. A desktop is only needed when you want to see and click the browser."
   - q: "Is there Google Chrome for ARM64 Linux?"
-    a: "Yes. Google's apt repository lists google-chrome-stable for both amd64 and arm64, and the arm64 .deb downloads from the same place, checked on 9 December 2026. Older guides that say Chrome has no ARM64 Linux build are out of date."
+    a: "Yes. Google's apt repository lists google-chrome-stable for both amd64 and arm64, and the arm64 .deb downloads from the same place, checked on 27 December 2026. Older guides that say Chrome has no ARM64 Linux build are out of date."
   - q: "How do I see which Chrome version is the latest on Ubuntu?"
     a: "Run sudo apt update, then apt-cache policy google-chrome-stable. Installed is what you have, Candidate is the newest version in Google's repository."
   - q: "How do I reinstall Chrome on Ubuntu?"
@@ -22,7 +24,7 @@ faq:
 
 # How to install Google Chrome on Ubuntu 26.04 and 24.04
 
-<p class="post-meta">Halit Sever · 28 November 2026, updated 9 December 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 27 December 2026</p>
 
 Google Chrome is not in Ubuntu's archive, and Ubuntu's `chromium-browser` package installs Chromium as a snap. To get Chrome itself you install Google's `.deb` or add Google's apt repository. The commands are the same on Ubuntu 24.04 and 26.04, on a desktop and on a server with no desktop at all. The two lines below install it on either architecture:
 
@@ -30,6 +32,19 @@ Google Chrome is not in Ubuntu's archive, and Ubuntu's `chromium-browser` packag
 wget "https://dl.google.com/linux/direct/google-chrome-stable_current_$(dpkg --print-architecture).deb"
 sudo apt install "./google-chrome-stable_current_$(dpkg --print-architecture).deb"
 ```
+
+## Ubuntu 26.04: what is different
+
+Nothing in the commands. Ubuntu 26.04 renamed no package that Chrome needs beyond what 24.04 had already changed. I compared the dependency list of Chrome 159.0.8154.112 with the package lists of both releases on 27 December 2026:
+
+| | Ubuntu 24.04 | Ubuntu 26.04 |
+|---|---|---|
+| Dependencies found | 30 of 30 | 30 of 30 |
+| `libc6` (Chrome needs 2.25) | 2.39 | 2.43 |
+| `libnss3` (needs 3.35) | 3.98 | 3.120 |
+| `libgtk-3-0` | `libgtk-3-0t64` | `libgtk-3-0t64` |
+
+Some libraries have `t64` at the end of their name on both releases. That matters if you follow an old guide that lists them by hand, such as `apt install libgtk-3-0 libasound2`. With `apt install ./file.deb` you don't have to care: the new packages say they provide the old names, and apt picks them.
 
 claude-code-vps installs Chrome on every server, for the KDE desktop you reach over RDP and for Claude Code's browser tools. The rest of this post covers what those two lines do, the apt repository route it uses, and what to do when updating, reinstalling or removing Chrome goes wrong.
 
@@ -42,7 +57,7 @@ sudo apt install ./google-chrome-stable_current_amd64.deb
 
 `apt install ./file.deb` pulls in the dependencies that `dpkg -i` would leave missing. If you already ran `dpkg -i` and it stopped on missing dependencies, `sudo apt --fix-broken install` finishes the job.
 
-The file is about 150 MB for amd64 and 140 MB for arm64. On an ARM machine, swap `amd64` for `arm64` in both lines, or use the `$(dpkg --print-architecture)` version above.
+The file is about 152 MB for amd64 and 142 MB for arm64. On an ARM machine, swap `amd64` for `arm64` in both lines, or use the `$(dpkg --print-architecture)` version above.
 
 On the Ubuntu desktop you can also download the file from google.com/chrome in Firefox: pick the 64-bit `.deb` for Debian/Ubuntu, then run `sudo apt install ~/Downloads/google-chrome-stable_current_amd64.deb`.
 
@@ -76,7 +91,7 @@ Once the package is installed, it takes this file over. Its install script write
 
 ## ARM64 servers
 
-Google's repository index lists `google-chrome-stable` for both `amd64` and `arm64`, checked on 9 December 2026. On an ARM64 server, set `Architectures: arm64` in the source file, or download `google-chrome-stable_current_arm64.deb`.
+Google's repository index lists `google-chrome-stable` for both `amd64` and `arm64`, checked on 27 December 2026. On an ARM64 server, set `Architectures: arm64` in the source file, or download `google-chrome-stable_current_arm64.deb`.
 
 claude-code-vps installs Chrome on both amd64 and arm64, and writes the server's architecture into the `Architectures:` line for you.
 
@@ -84,12 +99,12 @@ claude-code-vps installs Chrome on both amd64 and arm64, and writes the server's
 
 The same repository carries four channels, each as its own package:
 
-| Package | Version on 9 December 2026 |
+| Package | Version on 27 December 2026 |
 |---|---|
-| `google-chrome-stable` | 159.0.8154.58 |
-| `google-chrome-beta` | 160.0.8195.7 |
-| `google-chrome-unstable` (Dev) | 161.0.8198.0 |
-| `google-chrome-canary` | 161.0.8209.0 |
+| `google-chrome-stable` | 159.0.8154.112 |
+| `google-chrome-beta` | 161.0.8219.4 |
+| `google-chrome-unstable` (Dev) | 162.0.8222.0 |
+| `google-chrome-canary` | 162.0.8241.0 |
 
 `sudo apt install google-chrome-beta` installs Beta next to Stable rather than replacing it.
 
@@ -101,7 +116,7 @@ sudo apt update
 apt-cache policy google-chrome-stable
 ```
 
-`apt-cache policy` shows the version you have next to the newest one in Google's repository. On the machine I checked this on:
+`apt-cache policy` shows the version you have next to the newest one in Google's repository. On the machine I checked this on, on 9 December:
 
 ```text
 google-chrome-stable:

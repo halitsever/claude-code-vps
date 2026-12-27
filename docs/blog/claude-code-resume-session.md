@@ -148,6 +148,7 @@ Because transcripts live in the server user's `~/.claude/projects/`, sessions st
 
 ## Related
 
+- [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [Claude Code over SSH](/blog/claude-code-ssh): sessions that survive a dropped connection
 - [How to update Claude Code](/blog/update-claude-code): new versions start with the next session
 - [Claude Code settings.json](/blog/claude-code-settings-json): `cleanupPeriodDays` and the other keys
