@@ -140,5 +140,6 @@ If several people or scripts depend on one version, pin it with `minimumVersion`
 
 - [How to install Claude Code on Linux](/blog/install-claude-code-linux): every install method, including apt and dnf
 - [Claude Code settings.json](/blog/claude-code-settings-json): where `autoUpdatesChannel` and `env` go
-- [Resume a Claude Code session](/blog/claude-code-resume-session): pick up where you left off after a restart
+- [Uninstall Claude Code](/blog/uninstall-claude-code): the command for each install, and what stays on disk
+- [Restart or resume a session](/blog/claude-code-resume-session): pick up where you left off after a restart
 - [CLI reference](/reference/cli): `claude-vps update` and the other server commands

@@ -47,6 +47,7 @@ const BLOG: [string, string][] = [
   ["claude-code-new-line", "New line and Shift+Enter"],
   ["claude-code-login", "Login on a server"],
   ["claude-code-channels", "Channels: Telegram, Discord"],
+  ["uninstall-claude-code", "Uninstall Claude Code"],
 ];
 const EN_ONLY = (path: string) => path === "blog/" || path.startsWith("blog/") || path === "claude-code-on-your-phone";
 
