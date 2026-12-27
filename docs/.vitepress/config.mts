@@ -28,7 +28,7 @@ const PAGES = [
 
 /** English-only pages: the blog and the phone landing page. They get no hreflang alternates. */
 const BLOG: [string, string][] = [
-  ["claude-code-remote-control", "Remote Control vs a server"],
+  ["claude-code-remote-control", "Remote Control"],
   ["install-claude-code-linux", "Install Claude Code on Linux"],
   ["claude-code-notifications", "Claude Code notifications"],
   ["claude-code-ssh", "Claude Code over SSH"],

@@ -10,8 +10,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
 
 <ul class="post-list">
   <li>
-    <a href="./claude-code-remote-control">Claude Code Remote Control vs running it on a server</a>
-    <p>What Remote Control does, what it needs, where it stops, and what an always-on server adds.</p>
+    <a href="./claude-code-remote-control">Claude Code Remote Control: setup, fixes and limits</a>
+    <p>Steer a session from your phone, fix connection and login errors, turn it off, or keep it on a server.</p>
   </li>
   <li>
     <a href="./install-claude-code-linux">How to install Claude Code on Linux</a>
