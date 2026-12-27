@@ -32,6 +32,7 @@ const BLOG: [string, string][] = [
   ["install-claude-code-linux", "Install Claude Code on Linux"],
   ["claude-code-notifications", "Claude Code notifications"],
   ["claude-code-ssh", "Claude Code over SSH"],
+  ["ssh-permission-denied-publickey", "SSH: Permission denied"],
   ["ntfy-notifications", "Push notifications with ntfy"],
   ["ntfy-vs-gotify", "ntfy vs Gotify"],
   ["install-docker-ubuntu-server", "Install Docker on Ubuntu Server"],

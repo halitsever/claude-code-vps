@@ -38,6 +38,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
   <li>
+    <a href="./ssh-permission-denied-publickey">SSH "Permission denied (publickey)": find the cause and fix it</a>
+    <p>Paste the output of ssh -v to see what went wrong, with fixes for servers, AWS EC2 and GitHub.</p>
+  </li>
+  <li>
     <a href="./claude-code-ssh">Claude Code over SSH: a working setup</a>
     <p>Key-only login, sessions that survive a disconnect, port forwarding and clipboard limits.</p>
   </li>

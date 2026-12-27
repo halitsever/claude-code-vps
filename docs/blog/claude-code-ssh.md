@@ -125,6 +125,7 @@ Then in the prompt: `look at screenshot.png`.
 
 ## Related
 
+- [SSH "Permission denied (publickey)"](/blog/ssh-permission-denied-publickey): find the cause from the output of ssh -v
 - [Control Claude Code from your phone](/claude-code-on-your-phone): the same setup from an SSH app
 - [Claude Code Remote Control vs a server](/blog/claude-code-remote-control): when the Claude app is enough
 - [Claude Code notifications](/blog/claude-code-notifications): a push when the agent waits
