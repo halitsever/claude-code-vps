@@ -147,5 +147,6 @@ It runs the native installer as your workstation user, so Claude Code lands in t
 - [Claude Code over SSH](/blog/claude-code-ssh): a working setup once it is installed
 - [Install Docker on Ubuntu Server](/blog/install-docker-ubuntu-server): the other tool most agents need
 - [Run Claude Code on a remote server](/guide/claude-code): first login, tmux and notifications
+- [Uninstall Claude Code](/blog/uninstall-claude-code): the command for each install, and what stays on disk
 - [Troubleshooting](/reference/troubleshooting): `claude` not found and other server problems
 - [How to update Claude Code](/blog/update-claude-code): auto-updates, channels and package manager upgrades

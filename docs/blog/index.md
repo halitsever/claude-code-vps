@@ -22,6 +22,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Bot setup step by step, approving tools from the chat, and keeping the session alive.</p>
   </li>
   <li>
+    <a href="./uninstall-claude-code">How to uninstall Claude Code completely</a>
+    <p>The command for each install on Mac, Windows and Linux, and the folders that stay behind.</p>
+  </li>
+  <li>
     <a href="./claude-code-notifications">Claude Code notifications: get a push when it needs you</a>
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
