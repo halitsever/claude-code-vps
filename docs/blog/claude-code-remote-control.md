@@ -85,17 +85,15 @@ claude doctor
 
 Then look for your message:
 
-| Message contains | What to do |
-| --- | --- |
-| `requires a claude.ai subscription` | `claude auth login` |
-| `using API-key auth` | Remove `ANTHROPIC_API_KEY`, restart |
-| `full-scope login token` | Remove `CLAUDE_CODE_OAUTH_TOKEN`, then `claude auth login` |
-| `Unable to determine your organization` | `claude auth login` |
-| `isn't enabled for this account` | `claude auth logout`, then `claude auth login` |
-| `only available when using Claude via api.anthropic.com` | Unset `ANTHROPIC_BASE_URL`; Bedrock, Google Cloud and Foundry are not supported |
-| `disabled by your organization's policy` | Ask an owner or admin |
-| `Remote credentials fetch failed` | Check proxy and firewall for port 443 |
-| `unexpected server response` | `claude update`, then `claude --continue` |
+- `requires a claude.ai subscription`: run `claude auth login`.
+- `using API-key auth`: remove `ANTHROPIC_API_KEY` and restart Claude Code.
+- `full-scope login token`: remove `CLAUDE_CODE_OAUTH_TOKEN`, then run `claude auth login`.
+- `Unable to determine your organization`: run `claude auth login`.
+- `isn't enabled for this account`: run `claude auth logout`, then `claude auth login`.
+- `only available when using Claude via api.anthropic.com`: unset `ANTHROPIC_BASE_URL`. Bedrock, Google Cloud and Foundry are not supported.
+- `disabled by your organization's policy`: ask an owner or admin.
+- `Remote credentials fetch failed`: check that your proxy or firewall lets HTTPS on port 443 through.
+- `unexpected server response`: run `claude update`, then `claude --continue` and `/rc`.
 
 If the message says you have to log in but you already are, an old API key is a likely reason. Check your shell and your settings:
 
