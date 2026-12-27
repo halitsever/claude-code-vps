@@ -135,15 +135,16 @@ Some guides, and Google's AI answer when I checked, tell you to run `claude unin
 
 Removing the program does not touch your data. These are the folders on my Mac, where I use Claude Code every day:
 
-| Path | Holds | Size on my Mac |
+| Folder | Size | Holds |
 | --- | --- | --- |
-| `~/.claude` | Settings, skills, session transcripts | 6.1 GB |
-| `~/.claude.json` | MCP servers, per-project state | One file |
-| `~/.local/share/claude` | The program, a few versions | 965 MB |
-| `~/Library/Caches/claude-cli-nodejs` | Logs per project | 4 MB |
-| `~/.cache/claude`, `~/.local/state/claude` | Download and lock files | Empty |
+| `~/.claude` | 6.1 GB | Settings, skills, past sessions |
+| `~/.claude.json` | Small | MCP servers, project state |
+| `.local/share/claude` | 965 MB | The program |
+| `Library/Caches` | 4 MB | `claude-cli-nodejs`, logs |
+| `.cache/claude` | Empty | Downloads |
+| `.local/state/claude` | Empty | Lock files |
 
-Almost all of the 6.1 GB is `~/.claude/projects`, the transcripts of past sessions. If you only want the disk space back, you can delete old sessions there and keep Claude Code. The last two rows are not in Anthropic's uninstall steps. They are small, but they are what remains if you want nothing left.
+All of them are in your home folder. Almost all of the 6.1 GB is `~/.claude/projects`, the transcripts of past sessions. If you only want the disk space back, you can delete old sessions there and keep Claude Code. The last three rows are not in Anthropic's uninstall steps. They are small, but they are what remains if you want nothing left.
 
 ## Delete settings and chats too
 
