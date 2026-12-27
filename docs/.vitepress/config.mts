@@ -41,11 +41,12 @@ const BLOG: [string, string][] = [
   ["update-claude-code", "Update Claude Code"],
   ["claude-code-statusline", "Claude Code statusline"],
   ["claude-code-settings-json", "Claude Code settings.json"],
-  ["claude-code-resume-session", "Resume a session"],
+  ["claude-code-resume-session", "Restart or resume a session"],
   ["claude-code-auto-resume-after-limit", "Auto resume after a limit"],
   ["claude-code-api-error", "Claude Code API errors"],
   ["claude-code-new-line", "New line and Shift+Enter"],
   ["claude-code-login", "Login on a server"],
+  ["claude-code-channels", "Channels: Telegram, Discord"],
 ];
 const EN_ONLY = (path: string) => path === "blog/" || path.startsWith("blog/") || path === "claude-code-on-your-phone";
 

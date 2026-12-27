@@ -125,5 +125,6 @@ The default setup leaves SSH open with key-only login. To close it to the intern
 
 - [Claude Code over SSH](/blog/claude-code-ssh): keys, port forwarding, clipboard and image paste limits
 - [Send push notifications with ntfy](/blog/ntfy-notifications): priorities and self-hosting
+- [Claude Code channels](/blog/claude-code-channels): message a running session from Telegram or Discord
 - [Run Claude Code on a remote server](/guide/claude-code): first login on a headless box
 - [How to run Claude Code on a VPS](/guide/claude-code-vps): every step by hand

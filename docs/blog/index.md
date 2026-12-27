@@ -18,6 +18,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Native installer, apt, dnf, Alpine, Arch and npm, plus logging in without a browser.</p>
   </li>
   <li>
+    <a href="./claude-code-channels">Claude Code channels: control a session from Telegram or Discord</a>
+    <p>Bot setup step by step, approving tools from the chat, and keeping the session alive.</p>
+  </li>
+  <li>
     <a href="./claude-code-notifications">Claude Code notifications: get a push when it needs you</a>
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
@@ -62,8 +66,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The four settings files, which one wins, and a real server file key by key.</p>
   </li>
   <li>
-    <a href="./claude-code-resume-session">How to resume a Claude Code session</a>
-    <p>--continue, --resume, /resume, session names and where transcripts live.</p>
+    <a href="./claude-code-resume-session">How to restart or resume a Claude Code session</a>
+    <p>/restart, --continue and --resume, which changes need a restart, and what does not come back.</p>
   </li>
   <li>
     <a href="./claude-code-auto-resume-after-limit">Claude Code auto resume after a limit reset</a>

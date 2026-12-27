@@ -211,4 +211,6 @@ The docs recommend auto mode over bypass when you want fewer prompts but still w
 - [How to make Claude Code stop asking for permission](/blog/claude-code-stop-asking-permission): allow rules and the safer modes
 - [Claude Code settings.json](/blog/claude-code-settings-json): the four settings files and which one wins
 - [Claude Code over SSH](/blog/claude-code-ssh): a server setup with key-only login
+- [Claude Code channels](/blog/claude-code-channels): approve prompts from Telegram or Discord instead of skipping them
+- [Restart or resume a session](/blog/claude-code-resume-session): new flags or a new version without losing the conversation
 - [What gets installed](/guide/what-it-installs): the user, groups and tools claude-code-vps sets up

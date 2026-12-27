@@ -1,9 +1,13 @@
 ---
-title: "Claude Code Resume Session: --continue, --resume, /resume"
+title: "Claude Code: Restart or Resume a Session"
 titleTemplate: false
-description: "Resume a Claude Code session with claude --continue, claude --resume or /resume: names, session IDs, the picker, what carries over and where transcripts live."
+description: "Restart Claude Code without losing the conversation: /restart, claude --continue, --resume and VS Code, what needs a restart, and what does not come back."
 date: 2026-11-28
 faq:
+  - q: "How do I restart Claude Code without losing my session?"
+    a: "Type /restart in the session. If your plan or install does not support it, exit with Ctrl+D and run claude --continue in the same directory. Both bring the conversation back."
+  - q: "How do I restart Claude Code in VS Code?"
+    a: "Open the Command Palette and run Developer: Reload Window. A conversation in an editor tab comes back with its tab. One in the sidebar comes back if it was active within the last 10 minutes; otherwise resume it from the past conversations."
   - q: "How do I resume my last Claude Code session?"
     a: "Run claude --continue in the same directory. It reopens the most recent session for that directory. claude --resume opens a picker of earlier sessions instead."
   - q: "How do I resume a Claude Code session by name?"
@@ -14,23 +18,57 @@ faq:
     a: "Sessions are stored per directory, so start claude in the same folder. Sessions started with claude -p or the Agent SDK are left out of --continue and the picker; resume those by session ID."
 ---
 
-# How to resume a Claude Code session
+# How to restart or resume a Claude Code session
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 27 December 2026</p>
 
-Claude Code saves every conversation as you work, so closing the terminal, running `/clear` or losing an SSH connection does not throw the work away. This post covers the ways back in, what a resumed session keeps and loses, and where the transcripts are on disk. Everything here comes from Anthropic's [sessions docs](https://code.claude.com/docs/en/sessions) and `claude --help` on version 2.1.326.
+To restart Claude Code and keep the conversation, type `/restart`. If that command is missing, press Ctrl+D to exit and run `claude --continue` in the same folder.
+
+Claude Code saves every conversation as you work, so a restart, `/clear` or a lost SSH connection does not throw the work away. This post covers the ways back in, when you need a restart at all, and what does not come back. The facts come from Anthropic's [sessions](https://code.claude.com/docs/en/sessions) and [commands](https://code.claude.com/docs/en/commands) docs and from `claude --help`.
 
 ## The short version
 
 | Command | What it does |
 | --- | --- |
+| `/restart` | Restarts Claude Code, applies an installed update and resumes this session |
 | `claude --continue` (`-c`) | Reopens the most recent session in the current directory |
 | `claude --resume` (`-r`) | Opens the session picker |
 | `claude --resume <name>` | Resumes the session with that name |
 | `claude --resume <session-id>` | Resumes that session, from any directory |
 | `/resume` | Switches to another session from inside a running one |
+| `/clear` | Starts an empty conversation without restarting |
 
 Sessions belong to a project directory. If `claude --continue` opens the wrong thing or nothing at all, check that you started it in the same folder.
+
+## Restart Claude Code and keep the session
+
+`/restart` does it in one step, and `/update` is another name for it. It needs version 2.1.288 or later, a Pro, Max or Ultra plan, and the native install on macOS or Linux. It does not work in WSL.
+
+Everywhere else, exit and continue:
+
+```bash
+# Ctrl+D or /exit first, then in the same folder:
+claude --continue
+```
+
+- **"Update installed, restart to update":** the new version is on disk, but your session still runs the old one. Either way of restarting picks it up. [How to update Claude Code](/blog/update-claude-code) covers the rest.
+- **VS Code:** run **Developer: Reload Window** from the Command Palette. A conversation in an editor tab returns with its tab. One in the sidebar returns if it was active in the last 10 minutes.
+- **Background sessions:** `claude respawn <id>` restarts one, and `claude respawn --all` restarts all running ones.
+
+## Do you need a restart?
+
+Often you don't. Claude Code applies many changes to a running session:
+
+| You changed | Restart? | Do this |
+| --- | --- | --- |
+| Permissions or hooks in `settings.json` | No | Saved edits are picked up |
+| Model or effort | No | `/model`, `/effort` |
+| A plugin | No | `/reload-plugins` |
+| A skill | No | Picked up; `/reload-skills` if it is missing |
+| An MCP server that failed | No | Reconnect it in `/mcp` |
+| Claude Code's version | Yes | `/restart` |
+| An environment variable in your shell | Yes | Exit, then `claude --continue` |
+| Context is full or off track | No | `/compact` or `/clear` |
 
 ## Name sessions you will come back to
 
