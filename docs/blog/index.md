@@ -50,7 +50,7 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Ubuntu's docker.io packages or Docker's repository, the docker group and ufw.</p>
   </li>
   <li>
-    <a href="./install-chrome-ubuntu-server">Install Google Chrome on Ubuntu 24.04 and 26.04 from the Terminal</a>
+    <a href="./install-chrome-ubuntu-server">Install Google Chrome on Ubuntu 26.04 and 24.04</a>
     <p>The .deb or Google's apt repository, ARM64, updates, apt errors, headless mode and Claude Code's Chrome integration.</p>
   </li>
   <li>

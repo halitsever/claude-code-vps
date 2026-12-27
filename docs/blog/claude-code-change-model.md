@@ -76,7 +76,7 @@ I measured it. One session had read a long document and was about 177,000 tokens
 
 The costs are API list prices reported by Claude Code. On a subscription you don't pay them separately, but the usage counts toward your plan.
 
-Three things follow from the table:
+What I take from this:
 
 - **Going to a cheaper model can cost more.** The switch cost $0.70. After that a short Sonnet message saved about 2 cents against Opus, so it would take around 35 of them to break even. Messages with long answers get there sooner.
 - **Going back was cheap.** Opus still had the conversation in its cache, because only a minute or so had passed. The cache expires after a break: an hour on a subscription within plan usage, five minutes with an API key by default.
