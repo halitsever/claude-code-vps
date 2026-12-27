@@ -147,6 +147,7 @@ In `notify-urgent.sh`, add `-H "Priority: high"` to the curl call. ntfy maps pri
 
 - [Push notifications with ntfy](/blog/ntfy-notifications): the curl line, priorities and Docker self-hosting
 - [ntfy vs Gotify](/blog/ntfy-vs-gotify): which push server fits a script like this
+- [Claude Code channels](/blog/claude-code-channels): message a running session from Telegram or Discord
 - [Control Claude Code from your phone](/claude-code-on-your-phone): the push plus an SSH app
 - [Run Claude Code on a remote server](/guide/claude-code): where the hook sits in the server setup
 - [Claude Code settings.json](/blog/claude-code-settings-json): where the `hooks` block lives and which file wins

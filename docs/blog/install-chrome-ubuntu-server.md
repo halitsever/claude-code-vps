@@ -189,5 +189,6 @@ Your profile, bookmarks and passwords are in `~/.config/google-chrome` and the c
 
 - [Install Docker on Ubuntu Server](/blog/install-docker-ubuntu-server): the rest of the `apps` step
 - [Install Claude Code on Linux](/blog/install-claude-code-linux): native installer, apt and npm
+- [Claude Code channels](/blog/claude-code-channels): message a running session from Telegram or Discord
 - [Remote desktop](/guide/remote-desktop): reaching the server's desktop from any OS
 - [What gets installed](/guide/what-it-installs): every setup step
