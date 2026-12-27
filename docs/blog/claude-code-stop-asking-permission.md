@@ -106,6 +106,7 @@ Prompts are the thing that stops an agent while you are away. On a remote machin
 
 ## Related
 
+- [Claude Code plan mode](/blog/claude-code-plan-mode): review the plan before Claude edits anything
 - [claude --dangerously-skip-permissions, explained](/blog/claude-dangerously-skip-permissions): what bypass mode skips and what it does not
 - [Claude Code settings.json](/blog/claude-code-settings-json): where rules live and which file wins
 - [Claude Code notifications](/blog/claude-code-notifications): a phone push when a prompt is waiting
