@@ -105,7 +105,7 @@ You type in a full terminal, so answering a permission prompt is one key. Longer
 
 <div class="vs-box">
 
-**Compared with Remote Control.** Anthropic's Remote Control lets the Claude app drive a session on your computer, with no SSH app, but the computer has to stay on and it needs a claude.ai plan. The server route keeps working with the laptop closed, and you can combine the two by running `claude remote-control` in tmux on the server. [Claude Code Remote Control vs a server](/blog/claude-code-remote-control) compares them in detail.
+**Compared with Remote Control.** Anthropic's Remote Control lets the Claude app drive a session on your computer, with no SSH app, but the computer has to stay on and it needs a claude.ai plan. The server route keeps working with the laptop closed, and you can combine the two by running `claude remote-control` in tmux on the server. [Claude Code Remote Control](/blog/claude-code-remote-control) has the setup and the fixes for connection errors.
 
 </div>
 
