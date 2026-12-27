@@ -22,6 +22,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Bot setup step by step, approving tools from the chat, and keeping the session alive.</p>
   </li>
   <li>
+    <a href="./claude-code-plan-mode">Claude Code plan mode: how to use it and what it costs</a>
+    <p>Turn it on, review the plan, and four test runs with and without planning first.</p>
+  </li>
+  <li>
     <a href="./claude-code-change-model">How to change the model in Claude Code, even mid-chat</a>
     <p>Every way to switch, for one session or for good, and the measured cost of switching in a long chat.</p>
   </li>

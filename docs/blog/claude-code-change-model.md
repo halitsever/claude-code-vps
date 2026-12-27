@@ -103,7 +103,7 @@ The same rule applies: the first message reads the whole conversation again. Mor
 
 ## Use two models in one session
 
-`/model opusplan` uses Opus while you are in plan mode and Sonnet once Claude starts the work. Each change between the two is a model switch, so it suits one plan followed by one long build, not constant back and forth.
+`/model opusplan` uses Opus while you are in [plan mode](/blog/claude-code-plan-mode) and Sonnet once Claude starts the work. Each change between the two is a model switch, so it suits one plan followed by one long build, not constant back and forth.
 
 Subagents are the other way. Give one its own model in its file, and it runs there without touching the main session's cache:
 

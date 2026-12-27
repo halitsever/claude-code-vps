@@ -208,6 +208,7 @@ The docs recommend auto mode over bypass when you want fewer prompts but still w
 
 ## Related
 
+- [Claude Code plan mode](/blog/claude-code-plan-mode): review the plan before Claude edits anything
 - [How to make Claude Code stop asking for permission](/blog/claude-code-stop-asking-permission): allow rules and the safer modes
 - [Uninstall Claude Code](/blog/uninstall-claude-code): the command for each install, and what stays on disk
 - [Claude Code settings.json](/blog/claude-code-settings-json): the four settings files and which one wins
