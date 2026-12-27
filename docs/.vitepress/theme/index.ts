@@ -5,6 +5,7 @@ import Faq from "./components/Faq.vue";
 import ApiError from "./components/ApiError.vue";
 import LimitMessage from "./components/LimitMessage.vue";
 import NewLine from "./components/NewLine.vue";
+import LsLines from "./components/LsLines.vue";
 import SshLog from "./components/SshLog.vue";
 import "./style.css";
 import "./landing.css";
@@ -17,6 +18,7 @@ export default {
     app.component("ApiError", ApiError);
     app.component("LimitMessage", LimitMessage);
     app.component("NewLine", NewLine);
+    app.component("LsLines", LsLines);
     app.component("SshLog", SshLog);
   },
 } satisfies Theme;

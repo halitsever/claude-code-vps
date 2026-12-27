@@ -167,6 +167,7 @@ Before you turn off password login, open a second terminal and log in with the k
 
 ## Related
 
+- [chmod 777](/blog/chmod-777): what it does, safer modes and how to undo it
 - [Claude Code over SSH](/blog/claude-code-ssh): key-only login, tmux and port forwarding
 - [Install Docker on Ubuntu Server](/blog/install-docker-ubuntu-server): the next step on a new server
 - [Run Claude Code on a VPS](/guide/claude-code-vps): the whole setup by hand
