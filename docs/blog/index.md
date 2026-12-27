@@ -38,6 +38,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
   <li>
+    <a href="./chmod-777">chmod 777: what it does, what to use instead, and how to undo it</a>
+    <p>Paste ls -l to get the right mode, and repair a folder after chmod -R 777.</p>
+  </li>
+  <li>
     <a href="./ssh-permission-denied-publickey">SSH "Permission denied (publickey)": find the cause and fix it</a>
     <p>Paste the output of ssh -v to see what went wrong, with fixes for servers, AWS EC2 and GitHub.</p>
   </li>

@@ -121,6 +121,7 @@ Once your user is in the `docker` group, Claude Code running as that user can ru
 
 ## Related
 
+- [chmod 777](/blog/chmod-777): what it does, safer modes and how to undo it
 - [SSH "Permission denied (publickey)"](/blog/ssh-permission-denied-publickey): find the cause from the output of ssh -v
 - [Install Google Chrome on Ubuntu](/blog/install-chrome-ubuntu-server): the other package the `apps` step adds
 - [Install Claude Code on Linux](/blog/install-claude-code-linux): the agent that uses it
