@@ -138,6 +138,7 @@ If several people or scripts depend on one version, pin it with `minimumVersion`
 
 ## Related
 
+- [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [How to install Claude Code on Linux](/blog/install-claude-code-linux): every install method, including apt and dnf
 - [Claude Code settings.json](/blog/claude-code-settings-json): where `autoUpdatesChannel` and `env` go
 - [Uninstall Claude Code](/blog/uninstall-claude-code): the command for each install, and what stays on disk
