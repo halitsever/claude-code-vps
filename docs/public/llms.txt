@@ -22,6 +22,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [How to install Claude Code on Linux](https://projects.halit.org/claude-code-vps/blog/install-claude-code-linux): native installer, apt, dnf, Alpine, Arch and npm
 - [Claude Code notifications](https://projects.halit.org/claude-code-vps/blog/claude-code-notifications): the Notification hook and a phone push through ntfy.sh
 - [Claude Code over SSH](https://projects.halit.org/claude-code-vps/blog/claude-code-ssh): key-only login, tmux, port forwarding, clipboard limits
+- [SSH config file](https://projects.halit.org/claude-code-vps/blog/ssh-config): paste ~/.ssh/config to see which settings a host gets, with examples for jump hosts, GitHub accounts and Windows
 - [chmod 777](https://projects.halit.org/claude-code-vps/blog/chmod-777): what it does, the mode to use instead, and how to undo chmod -R 777
 - [SSH "Permission denied (publickey)"](https://projects.halit.org/claude-code-vps/blog/ssh-permission-denied-publickey): paste the output of ssh -v to find the cause, with fixes for servers, AWS and GitHub
 - [Send push notifications with ntfy](https://projects.halit.org/claude-code-vps/blog/ntfy-notifications): curl, topics, priorities, limits, Docker

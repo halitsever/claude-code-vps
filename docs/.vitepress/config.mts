@@ -32,6 +32,7 @@ const BLOG: [string, string][] = [
   ["install-claude-code-linux", "Install Claude Code on Linux"],
   ["claude-code-notifications", "Claude Code notifications"],
   ["claude-code-ssh", "Claude Code over SSH"],
+  ["ssh-config", "SSH config file"],
   ["ssh-permission-denied-publickey", "SSH: Permission denied"],
   ["chmod-777", "chmod 777"],
   ["ntfy-notifications", "Push notifications with ntfy"],

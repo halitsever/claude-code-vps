@@ -38,6 +38,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
   <li>
+    <a href="./ssh-config">SSH config file: examples, order and a checker</a>
+    <p>Paste your file to see which settings a host gets, with examples for jump hosts and two GitHub accounts.</p>
+  </li>
+  <li>
     <a href="./chmod-777">chmod 777: what it does, what to use instead, and how to undo it</a>
     <p>Paste ls -l to get the right mode, and repair a folder after chmod -R 777.</p>
   </li>
