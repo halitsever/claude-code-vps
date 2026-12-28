@@ -41,6 +41,8 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [Claude skills marketplace](https://projects.halit.org/claude-code-vps/blog/claude-skills-marketplace): where to find Claude skills, deprecated marketplaces, install commands, and a browser checker for SKILL.md files
 - [Claude Code review](https://projects.halit.org/claude-code-vps/blog/claude-code-review): /code-review for branches and pull requests, seven planted bugs at low, medium and high, --fix, REVIEW.md, and the paid versions
 - [Change the model in Claude Code](https://projects.halit.org/claude-code-vps/blog/claude-code-change-model): /model, the shortcut, flags and settings, and the measured cost of a mid-chat switch
+- [Como desinstalar o Claude Code](https://projects.halit.org/claude-code-vps/pt/blog/desinstalar-claude-code): Portuguese, with a command picker per system
+- [Como trocar o modelo no Claude Code](https://projects.halit.org/claude-code-vps/pt/blog/trocar-modelo-claude-code): Portuguese, with the measured cost of a switch
 - [Uninstall Claude Code](https://projects.halit.org/claude-code-vps/blog/uninstall-claude-code): Mac, Windows, Linux, npm and Homebrew, logging out first, and leftover folders with sizes
 - [Claude Code channels](https://projects.halit.org/claude-code-vps/blog/claude-code-channels): Telegram and Discord setup, approving tools from the chat, tmux on a server
 - [Claude Code auto resume after a limit reset](https://projects.halit.org/claude-code-vps/blog/claude-code-auto-resume-after-limit): what each limit message means, when the session continues by itself, and CLAUDE_CODE_RETRY_WATCHDOG for claude -p

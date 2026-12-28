@@ -1,2 +1,2 @@
-/** Pages that exist only in English, so other locales have no matching page to link to. */
-export const isEnglishOnly = (relativePath: string) => relativePath.startsWith("blog/") || relativePath === "claude-code-on-your-phone.md";
+/** Blog posts and the phone page: no page with the same path exists in the other locales. */
+export const isEnglishOnly = (relativePath: string) => /^([a-z]{2}\/)?blog\//.test(relativePath) || relativePath === "claude-code-on-your-phone.md";

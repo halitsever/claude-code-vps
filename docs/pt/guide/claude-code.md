@@ -70,3 +70,5 @@ A instalação nativa se atualiza sozinha em segundo plano. Para forçar:
 ```bash
 claude update
 ```
+
+Se quiser gastar menos do plano, veja [como trocar o modelo no Claude Code](/pt/blog/trocar-modelo-claude-code). Para remover o programa, use o guia [como desinstalar o Claude Code](/pt/blog/desinstalar-claude-code).
