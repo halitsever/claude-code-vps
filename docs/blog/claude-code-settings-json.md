@@ -129,6 +129,7 @@ If you run Claude Code on a laptop and a server, the user file is the one to kee
 
 ## Related
 
+- [Claude skills marketplace](/blog/claude-skills-marketplace): check what a skill may run before you install it
 - [Claude Code plan mode](/blog/claude-code-plan-mode): review the plan before Claude edits anything
 - [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [How to make Claude Code stop asking for permission](/blog/claude-code-stop-asking-permission): permission rules in practice

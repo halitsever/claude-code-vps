@@ -10,6 +10,7 @@ import SshConfig from "./components/SshConfig.vue";
 import SshPort from "./components/SshPort.vue";
 import SshForward from "./components/SshForward.vue";
 import SshLog from "./components/SshLog.vue";
+import SkillCheck from "./components/SkillCheck.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -26,5 +27,6 @@ export default {
     app.component("SshForward", SshForward);
     app.component("SshLog", SshLog);
     app.component("SshPort", SshPort);
+    app.component("SkillCheck", SkillCheck);
   },
 } satisfies Theme;
