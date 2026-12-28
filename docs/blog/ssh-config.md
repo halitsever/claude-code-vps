@@ -16,7 +16,7 @@ faq:
     a: "An earlier line set it first. ssh keeps the first value it finds, so a Host * block has to stand at the end of the file."
 ---
 
-# SSH config file: examples, order and a checker
+# SSH config file: set it up and check it
 
 <p class="post-meta">Halit Sever · 28 December 2026</p>
 
@@ -171,6 +171,7 @@ Host *
 
 ## Related
 
+- [SSH port](/blog/ssh-port): the default, and how to change it without a lockout
 - [SSH "Permission denied (publickey)"](/blog/ssh-permission-denied-publickey): find the cause and fix it
 - [Claude Code over SSH](/blog/claude-code-ssh): key-only login, tmux and port forwarding
 - [chmod 777](/blog/chmod-777): what it does, safer modes and how to undo it
