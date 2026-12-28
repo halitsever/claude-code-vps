@@ -125,6 +125,7 @@ Then in the prompt: `look at screenshot.png`.
 
 ## Related
 
+- [SSH port forwarding](/blog/ssh-port-forwarding): build the command for a tunnel
 - [SSH port](/blog/ssh-port): the default, and how to change it without a lockout
 - [SSH config file](/blog/ssh-config): examples, and a checker that shows which settings a host gets
 - [SSH "Permission denied (publickey)"](/blog/ssh-permission-denied-publickey): find the cause from the output of ssh -v

@@ -171,6 +171,7 @@ Host *
 
 ## Related
 
+- [SSH port forwarding](/blog/ssh-port-forwarding): build the command for a tunnel
 - [SSH port](/blog/ssh-port): the default, and how to change it without a lockout
 - [SSH "Permission denied (publickey)"](/blog/ssh-permission-denied-publickey): find the cause and fix it
 - [Claude Code over SSH](/blog/claude-code-ssh): key-only login, tmux and port forwarding

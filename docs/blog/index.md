@@ -38,6 +38,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
   <li>
+    <a href="./ssh-port-forwarding">SSH port forwarding: local, remote and dynamic</a>
+    <p>Say what should reach what, and get the ssh -L, -R or -D command for it.</p>
+  </li>
+  <li>
     <a href="./ssh-port">SSH port: default 22, and how to change it</a>
     <p>Pick a port and a system to get the commands, with port 22 open until the new one works.</p>
   </li>
