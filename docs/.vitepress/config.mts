@@ -26,7 +26,7 @@ const PAGES = [
   "reference/troubleshooting",
 ];
 
-/** English-only pages: the blog and the phone landing page. They get no hreflang alternates. */
+/** The English blog. Its posts and the phone page have no translation unless POSTS below lists one. */
 const BLOG: [string, string][] = [
   ["claude-code-remote-control", "Remote Control"],
   ["install-claude-code-linux", "Install Claude Code on Linux"],
@@ -58,13 +58,33 @@ const BLOG: [string, string][] = [
   ["claude-code-change-model", "Change the model"],
   ["uninstall-claude-code", "Uninstall Claude Code"],
 ];
+/** Posts in other languages, with the English post each one matches. */
+const POSTS: Record<string, { title: string; items: [slug: string, text: string, en: string][] }> = {
+  pt: {
+    title: "Artigos",
+    items: [
+      ["desinstalar-claude-code", "Desinstalar o Claude Code", "uninstall-claude-code"],
+      ["trocar-modelo-claude-code", "Trocar o modelo", "claude-code-change-model"],
+    ],
+  },
+};
+
+/** Every language version of a post as [locale, path], empty when it exists in one language only. */
+function postVersions(locale: LocaleKey, path: string): [LocaleKey, string][] {
+  const slug = path.slice("blog/".length);
+  const en = locale === "root" ? slug : POSTS[locale]?.items.find(([s]) => s === slug)?.[2];
+  const others = Object.entries(POSTS).flatMap(([key, { items }]) => items.filter((i) => i[2] === en).map((i): [LocaleKey, string] => [key, `blog/${i[0]}`]));
+  return others.length ? [["root", `blog/${en}`], ...others] : [];
+}
 const EN_ONLY = (path: string) => path === "blog/" || path.startsWith("blog/") || path === "claude-code-on-your-phone";
 
 function sidebar(prefix: string, t: Labels): DefaultTheme.SidebarItem[] {
   const link = (i: number) => ({ text: t.pages[i], link: `${prefix}/${PAGES[i]}` });
+  const posts = POSTS[prefix.slice(1)];
   return [
     { text: t.guide, items: [0, 1, 2, 3, 4, 5].map(link) },
     { text: t.ref, items: [6, 7].map(link) },
+    ...(posts ? [{ text: posts.title, items: posts.items.map(([slug, text]) => ({ text, link: `${prefix}/blog/${slug}` })) }] : []),
   ];
 }
 
@@ -165,6 +185,9 @@ export default defineConfig({
       ["meta", { name: "twitter:title", content: fullTitle }],
       ["meta", { name: "twitter:description", content: desc }],
     ];
+    const versions = path.startsWith("blog/") ? postVersions(locale, path) : [];
+    for (const [key, p] of versions) head.push(["link", { rel: "alternate", hreflang: LOCALES[key].lang.slice(0, 2), href: urlFor(key, p) }]);
+    if (versions.length) head.push(["link", { rel: "alternate", hreflang: "x-default", href: urlFor(...versions[0]) }]);
     if (!EN_ONLY(path)) {
       for (const key of Object.keys(LOCALES)) {
         head.push(["link", { rel: "alternate", hreflang: LOCALES[key].lang.startsWith("zh") ? "zh-Hans" : LOCALES[key].lang.slice(0, 2), href: urlFor(key, path) }]);
@@ -202,7 +225,7 @@ export default defineConfig({
           "@type": "BlogPosting",
           headline: title,
           description: desc,
-          inLanguage: "en-US",
+          inLanguage: LOCALES[locale].lang,
           url,
           mainEntityOfPage: url,
           image: siteUrl + "og.png",
@@ -214,9 +237,9 @@ export default defineConfig({
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: siteName, item: siteUrl },
-            { "@type": "ListItem", position: 2, name: "Blog", item: siteUrl + "blog/" },
-            { "@type": "ListItem", position: 3, name: title, item: url },
+            { "@type": "ListItem", position: 1, name: siteName, item: urlFor(locale, "") },
+            ...(locale === "root" ? [{ "@type": "ListItem", position: 2, name: "Blog", item: siteUrl + "blog/" }] : []),
+            { "@type": "ListItem", position: locale === "root" ? 3 : 2, name: title, item: url },
           ],
         },
       );
