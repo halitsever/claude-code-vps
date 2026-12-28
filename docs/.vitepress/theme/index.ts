@@ -7,6 +7,7 @@ import LimitMessage from "./components/LimitMessage.vue";
 import NewLine from "./components/NewLine.vue";
 import LsLines from "./components/LsLines.vue";
 import SshConfig from "./components/SshConfig.vue";
+import SshPort from "./components/SshPort.vue";
 import SshLog from "./components/SshLog.vue";
 import "./style.css";
 import "./landing.css";
@@ -22,5 +23,6 @@ export default {
     app.component("LsLines", LsLines);
     app.component("SshConfig", SshConfig);
     app.component("SshLog", SshLog);
+    app.component("SshPort", SshPort);
   },
 } satisfies Theme;

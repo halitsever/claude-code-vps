@@ -167,6 +167,7 @@ Before you turn off password login, open a second terminal and log in with the k
 
 ## Related
 
+- [SSH port](/blog/ssh-port): the default, and how to change it without a lockout
 - [SSH config file](/blog/ssh-config): examples, and a checker that shows which settings a host gets
 - [chmod 777](/blog/chmod-777): what it does, safer modes and how to undo it
 - [Claude Code over SSH](/blog/claude-code-ssh): key-only login, tmux and port forwarding
