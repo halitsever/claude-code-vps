@@ -26,6 +26,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Turn it on, review the plan, and four test runs with and without planning first.</p>
   </li>
   <li>
+    <a href="./claude-code-review">Claude Code review: levels, cost and a test with planted bugs</a>
+    <p>Review a branch or a pull request, what low, medium and high each find, --fix and REVIEW.md.</p>
+  </li>
+  <li>
     <a href="./claude-code-change-model">How to change the model in Claude Code, even mid-chat</a>
     <p>Every way to switch, for one session or for good, and the measured cost of switching in a long chat.</p>
   </li>

@@ -53,6 +53,7 @@ const BLOG: [string, string][] = [
   ["claude-code-login", "Login on a server"],
   ["claude-code-channels", "Channels: Telegram, Discord"],
   ["claude-code-plan-mode", "Plan mode"],
+  ["claude-code-review", "Code review"],
   ["claude-code-change-model", "Change the model"],
   ["uninstall-claude-code", "Uninstall Claude Code"],
 ];
