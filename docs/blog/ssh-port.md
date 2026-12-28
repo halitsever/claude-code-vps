@@ -123,7 +123,7 @@ With forwarding you reach another port through the SSH connection. This opens po
 ssh -L 3000:localhost:3000 user@server
 ```
 
-It works with any SSH port. Add `-p` if yours isn't 22.
+It works with any SSH port. Add `-p` if yours isn't 22. The [port forwarding guide](/blog/ssh-port-forwarding) builds the command for other cases.
 
 ## FAQ
 

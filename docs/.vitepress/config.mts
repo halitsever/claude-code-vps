@@ -34,6 +34,7 @@ const BLOG: [string, string][] = [
   ["claude-code-ssh", "Claude Code over SSH"],
   ["ssh-config", "SSH config file"],
   ["ssh-port", "SSH port"],
+  ["ssh-port-forwarding", "SSH port forwarding"],
   ["ssh-permission-denied-publickey", "SSH: Permission denied"],
   ["chmod-777", "chmod 777"],
   ["ntfy-notifications", "Push notifications with ntfy"],

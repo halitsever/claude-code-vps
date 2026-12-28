@@ -8,6 +8,7 @@ import NewLine from "./components/NewLine.vue";
 import LsLines from "./components/LsLines.vue";
 import SshConfig from "./components/SshConfig.vue";
 import SshPort from "./components/SshPort.vue";
+import SshForward from "./components/SshForward.vue";
 import SshLog from "./components/SshLog.vue";
 import "./style.css";
 import "./landing.css";
@@ -22,6 +23,7 @@ export default {
     app.component("NewLine", NewLine);
     app.component("LsLines", LsLines);
     app.component("SshConfig", SshConfig);
+    app.component("SshForward", SshForward);
     app.component("SshLog", SshLog);
     app.component("SshPort", SshPort);
   },
