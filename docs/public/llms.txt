@@ -38,6 +38,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [Claude Code settings.json](https://projects.halit.org/claude-code-vps/blog/claude-code-settings-json): the settings files, precedence and a real example
 - [Restart or resume a Claude Code session](https://projects.halit.org/claude-code-vps/blog/claude-code-resume-session): /restart, --continue, --resume, which changes need a restart, and transcripts
 - [Claude Code plan mode](https://projects.halit.org/claude-code-vps/blog/claude-code-plan-mode): turning it on and off, approving a plan, the /plan sidebar, and four measured runs with and without a plan
+- [Claude Code review](https://projects.halit.org/claude-code-vps/blog/claude-code-review): /code-review for branches and pull requests, seven planted bugs at low, medium and high, --fix, REVIEW.md, and the paid versions
 - [Change the model in Claude Code](https://projects.halit.org/claude-code-vps/blog/claude-code-change-model): /model, the shortcut, flags and settings, and the measured cost of a mid-chat switch
 - [Uninstall Claude Code](https://projects.halit.org/claude-code-vps/blog/uninstall-claude-code): Mac, Windows, Linux, npm and Homebrew, logging out first, and leftover folders with sizes
 - [Claude Code channels](https://projects.halit.org/claude-code-vps/blog/claude-code-channels): Telegram and Discord setup, approving tools from the chat, tmux on a server

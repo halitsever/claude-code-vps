@@ -133,6 +133,7 @@ With only those three, no built-in tool can edit a file or run a command. MCP se
 
 ## Related
 
+- [Claude Code review](/blog/claude-code-review): check the result before you merge
 - [Change the model in Claude Code](/blog/claude-code-change-model): including `opusplan`
 - [Claude Code settings.json](/blog/claude-code-settings-json): where `defaultMode` goes
 - [What --dangerously-skip-permissions does](/blog/claude-dangerously-skip-permissions): the opposite end

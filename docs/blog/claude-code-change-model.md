@@ -140,4 +140,5 @@ A `model` line in the project's `.claude/settings.json` also comes back in every
 
 - [Claude Code status line](/blog/claude-code-statusline): keep the current model on screen
 - [Auto-resume after a limit](/blog/claude-code-auto-resume-after-limit): what to do when a plan limit stops you
+- [Claude Code review](/blog/claude-code-review): what each review level finds and costs
 - [Update Claude Code](/blog/update-claude-code): new models often need a new version
