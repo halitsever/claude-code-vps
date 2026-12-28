@@ -34,7 +34,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [claude --dangerously-skip-permissions](https://projects.halit.org/claude-code-vps/blog/claude-dangerously-skip-permissions): what bypass mode skips, making it the default, VS Code settings, turning it off, the root error, and the same switch in Codex (--yolo) and Antigravity (agy)
 - [Stop Claude Code asking for permission](https://projects.halit.org/claude-code-vps/blog/claude-code-stop-asking-permission): allow rules, acceptEdits and auto mode
 - [How to update Claude Code](https://projects.halit.org/claude-code-vps/blog/update-claude-code): claude update, npm, apt, dnf, Homebrew, channels and pinning
-- [Claude Code statusline](https://projects.halit.org/claude-code-vps/blog/claude-code-statusline): usage limits, context and git branch in the status line
+- [Claude Code statusline](https://projects.halit.org/claude-code-vps/blog/claude-code-statusline): script builder for usage limits, context, git branch and cost, and fixes for an empty line
 - [Claude Code settings.json](https://projects.halit.org/claude-code-vps/blog/claude-code-settings-json): the settings files, precedence and a real example
 - [Restart or resume a Claude Code session](https://projects.halit.org/claude-code-vps/blog/claude-code-resume-session): /restart, --continue, --resume, which changes need a restart, and transcripts
 - [Claude Code plan mode](https://projects.halit.org/claude-code-vps/blog/claude-code-plan-mode): turning it on and off, approving a plan, the /plan sidebar, and four measured runs with and without a plan
