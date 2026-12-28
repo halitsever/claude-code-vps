@@ -98,8 +98,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>claude update, npm, apt, dnf and Homebrew, release channels and pinning a version.</p>
   </li>
   <li>
-    <a href="./claude-code-statusline">Claude Code statusline: show usage, context and git</a>
-    <p>/statusline, the settings block and tested scripts for usage limits.</p>
+    <a href="./claude-code-statusline">Claude Code statusline: build one that shows your usage</a>
+    <p>Tick limits, context, branch or cost, copy the script, and fix an empty line.</p>
   </li>
   <li>
     <a href="./claude-code-settings-json">Claude Code settings.json, explained</a>

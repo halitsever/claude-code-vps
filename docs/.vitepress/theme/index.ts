@@ -12,6 +12,7 @@ import SshForward from "./components/SshForward.vue";
 import SshLog from "./components/SshLog.vue";
 import SkillCheck from "./components/SkillCheck.vue";
 import Desinstalar from "./components/Desinstalar.vue";
+import StatusLine from "./components/StatusLine.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -30,5 +31,6 @@ export default {
     app.component("SshPort", SshPort);
     app.component("SkillCheck", SkillCheck);
     app.component("Desinstalar", Desinstalar);
+    app.component("StatusLine", StatusLine);
   },
 } satisfies Theme;

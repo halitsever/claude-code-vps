@@ -1,24 +1,33 @@
 ---
-title: "Claude Code Statusline: Show Usage, Context and Git"
+title: "Claude Code Statusline: Script Builder With Usage"
 titleTemplate: false
-description: "Set up a Claude Code statusline that shows context use, your 5-hour and weekly usage limits and the git branch: /statusline, settings.json and tested scripts."
+description: "Tick what your Claude Code statusline should show, usage limits, context, git branch or cost, and copy the script. Setup, examples and fixes for an empty line."
 date: 2026-11-28
+updated: 2026-12-28
 faq:
   - q: "How do I add a status line to Claude Code?"
     a: "Run /statusline with a description of what you want, and Claude Code writes a script and updates your settings. Or add a statusLine block with type command and your script path to ~/.claude/settings.json yourself."
   - q: "Can the Claude Code statusline show my usage limits?"
     a: "Yes. On Pro, Max and Ultra plans the JSON the script receives has rate_limits.five_hour and rate_limits.seven_day with used_percentage and resets_at. The fields appear only after the first API response, so read them with a fallback."
+  - q: "Why is my Claude Code status line not showing?"
+    a: "Run the script by hand first. The usual causes are a missing chmod +x, a missing jq, a folder you have not trusted yet, or disableAllHooks in your settings."
   - q: "Does the status line use tokens?"
     a: "No. It runs locally as a shell command and does not consume API tokens."
   - q: "How often does the status line update?"
     a: "When the session starts, after each new assistant message, after /compact, when the permission mode or vim mode changes, and when a usage window resets. refreshInterval adds a timer on top. Updates are debounced by 300 ms."
 ---
 
-# Claude Code statusline: show usage, context and the git branch
+# Claude Code statusline: build one that shows your usage
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 28 December 2026</p>
 
-Claude Code can run a command of yours and print its output in a row at the bottom of the screen. People use it for the git branch, the model, how full the context window is and, most often, how much of their usage limit is left. This post sets one up two ways and shows scripts I ran against sample input, based on Anthropic's [status line docs](https://code.claude.com/docs/en/statusline).
+Claude Code can run a script of yours and show its output in a row at the bottom of the screen. Tick what you want to see:
+
+<StatusLine />
+
+The script needs `jq`. On Ubuntu and Debian it comes with `sudo apt install jq`, on a Mac check with `jq --version` first. If `settings.json` already has other keys, add the line next to them and mind the comma. In a new file, put `{` before it and `}` after it.
+
+I ran the generated scripts on a Mac against a sample session, 160 combinations of the boxes, and each printed what the preview shows. The fields come from Anthropic's [status line docs](https://code.claude.com/docs/en/statusline).
 
 ## The quick way: /statusline
 
@@ -85,26 +94,9 @@ The most searched version of this is a status line that shows usage. On claude.a
 | `rate_limits.seven_day.used_percentage` | Share of the 7-day limit used |
 | `rate_limits.seven_day.resets_at` | When the weekly window resets |
 
-They appear only after the session's first API response, and each window can be missing on its own, so every read needs a fallback. This script prints context and both limits:
+They appear only after the session's first API response, and each window can be missing on its own. The builder's script leaves a part out until its value is there, so a new session starts with a short line.
 
-```bash
-#!/bin/bash
-input=$(cat)
-model=$(jq -r '.model.display_name' <<<"$input")
-ctx=$(jq -r '.context_window.used_percentage // 0' <<<"$input" | cut -d. -f1)
-five=$(jq -r '.rate_limits.five_hour.used_percentage // empty' <<<"$input")
-week=$(jq -r '.rate_limits.seven_day.used_percentage // empty' <<<"$input")
-reset=$(jq -r '.rate_limits.five_hour.resets_at // empty' <<<"$input")
-out="$model | ctx ${ctx}%"
-[ -n "$five" ] && out="$out | 5h $(printf '%.0f' "$five")%"
-[ -n "$reset" ] && out="$out (resets $(date -d "@$reset" +%H:%M))"
-[ -n "$week" ] && out="$out | 7d $(printf '%.0f' "$week")%"
-echo "$out"
-```
-
-With sample values it prints `Opus | ctx 12% | 5h 37% (resets 11:06) | 7d 8%`, and with no usage data yet just `Sonnet | ctx 0%`. `date -d @...` is GNU date, which Linux servers have. On macOS use `date -r "$reset" +%H:%M`.
-
-Save it as `~/.claude/statusline.sh`, run `chmod +x` on it and point `command` at it. Claude Code reloads settings on save.
+Two things break many scripts you find online. `date -d @...` works on Linux only, a Mac needs `date -r`. And `printf '%.0f' 41.7` fails when your system writes decimals with a comma, as in Turkish or German. The builder tries both forms of `date` and lets `jq` do the rounding.
 
 ## Other fields worth knowing
 
@@ -124,6 +116,14 @@ The docs list every field. Pipe a sample into your script, as above, before you 
 The command runs when a session starts or resumes, after each new assistant message, after `/compact`, when the permission mode or vim mode changes, and when a usage window reaches its `resets_at`. Updates are debounced by 300 ms, and a new update cancels a run that is still going, so keep the script fast. When the session sits idle these events stop, which is what `refreshInterval` is for.
 
 To fit the terminal, read `$COLUMNS` and keep each line at least four columns narrower than it.
+
+## The status line is empty
+
+1. Run the script by hand: `echo '{"model":{"display_name":"Opus"}}' | ~/.claude/statusline.sh`. It has to print `Opus` if you ticked the model. "Permission denied" means that `chmod +x` is missing, "jq: command not found" that jq is.
+2. Accept the trust question for the folder. Claude Code runs no status line before that.
+3. Look for `"disableAllHooks": true` in your settings. It switches off the status line too.
+4. On Windows, write the path with forward slashes. Git Bash swallows backslashes.
+5. Start `claude --debug`. It logs the errors of your script.
 
 ## On a server
 
