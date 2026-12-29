@@ -8,6 +8,8 @@ faq:
     a: "Run claude auth login on the server. Copy the URL it prints, open it in a browser on your own computer or phone, sign in, and paste the code back into the terminal."
   - q: "Why does Claude Code log me out every 8 to 12 hours?"
     a: "Because the login could not be renewed in the background. Check whether you copied .credentials.json from another machine, whether another program uses the same login, and whether the clock is right and the disk has space. For scripts, use a token from claude setup-token."
+  - q: "What does OAuth error: timeout of 15000ms exceeded mean?"
+    a: "Claude Code waited 15 seconds for Anthropic's login server and got no answer. Check status.claude.com first. If all is well there, try claude auth login in a terminal, then look at your VPN or proxy."
   - q: "How long does a Claude Code login last?"
     a: "It has a fixed end date, and using Claude Code does not extend it. Run claude auth status --text and look for the line that starts with Sign-in ends. A token from claude setup-token lasts one year."
   - q: "Can I use claude setup-token with Remote Control?"
@@ -18,7 +20,7 @@ faq:
 
 # Claude Code login on a server: fix errors and stop logouts
 
-<p class="post-meta">Halit Sever · 26 December 2026</p>
+<p class="post-meta">Halit Sever · Updated 29 December 2026</p>
 
 To log in on a machine without a browser, run this on the server:
 
@@ -38,10 +40,29 @@ Copy the URL it prints and open it on your own computer or phone. Sign in, and y
 | `Invalid code` or `That doesn't look like the full code` | Copy the whole code, with the `#` in the middle, and be quick. Old codes stop working |
 | `Login expired · Please run /login` | Log in again, then read [why it keeps happening](#logged-out-every-few-hours) |
 | `Not logged in` in a script, but fine by hand | The script doesn't see your token. See [cron and systemd](#cron-systemd-and-the-bashrc-trap) |
+| `OAuth error: timeout of 15000ms exceeded` | See [login server errors](#oauth-error-timeout-or-status-code-500) |
+| `OAuth error: Request failed with status code 500` | The same, Anthropic's side |
 | `403 Request not allowed` | Check that your plan is active, and that no proxy is in the way |
 | `This organization has been disabled` | Often an old API key. Run `unset ANTHROPIC_API_KEY` and remove it from your shell files |
 
 For other messages, there is a reader in [Claude Code API errors](/blog/claude-code-api-error).
+
+## OAuth error: timeout or status code 500
+
+```text
+OAuth error: timeout of 15000ms exceeded
+OAuth error: Request failed with status code 500
+```
+
+You signed in, but Claude Code got no good answer when it asked for the login in return. In March and April 2026 [many people](https://github.com/anthropics/claude-code/issues/44252) had this on the same day, and Anthropic was fixing it on its side.
+
+1. Look at [status.claude.com](https://status.claude.com/). If login has a problem there, wait. Reinstalling doesn't help.
+2. If all is well, update with `claude update` and try `claude auth login` in a normal terminal. That got [some people](https://github.com/anthropics/claude-code/issues/33214) in when `/login` didn't.
+3. Still a timeout, and only on this machine? Then a firewall, VPN or proxy may be in the way. This should answer within a second or two, with any number except `000`:
+
+```bash
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" https://platform.claude.com
+```
 
 ## Logged out every few hours
 
@@ -181,5 +202,6 @@ Sources: Anthropic's pages on [authentication](https://code.claude.com/docs/en/a
 
 - [Claude Code over SSH](/blog/claude-code-ssh): a session that survives a lost connection
 - [Claude Code API errors](/blog/claude-code-api-error): paste a message and see what it means
+- ["Process exited with code 1"](/blog/claude-code-process-exited-with-code-1): find the error behind it
 - [Auto resume after a limit](/blog/claude-code-auto-resume-after-limit): for jobs that hit the 5-hour limit
 - [Run Claude Code on a VPS](/guide/claude-code-vps): the full setup from an empty server

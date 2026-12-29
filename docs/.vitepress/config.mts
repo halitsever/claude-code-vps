@@ -49,6 +49,7 @@ const BLOG: [string, string][] = [
   ["claude-code-resume-session", "Restart or resume a session"],
   ["claude-code-auto-resume-after-limit", "Auto resume after a limit"],
   ["claude-code-api-error", "Claude Code API errors"],
+  ["claude-code-process-exited-with-code-1", "Exited with code 1"],
   ["claude-code-new-line", "New line and Shift+Enter"],
   ["claude-code-login", "Login on a server"],
   ["claude-code-channels", "Channels: Telegram, Discord"],

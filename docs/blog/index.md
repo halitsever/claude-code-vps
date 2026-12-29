@@ -118,6 +118,10 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Paste the error, see whose side it is on, and what to do about it.</p>
   </li>
   <li>
+    <a href="./claude-code-process-exited-with-code-1">"Claude Code process exited with code 1": find the real error</a>
+    <p>Paste the error or the log and get the steps for VS Code, the Claude app and the SDK.</p>
+  </li>
+  <li>
     <a href="./claude-code-login">Claude Code login on a server: fix errors and stop logouts</a>
     <p>Log in without a browser, find out why it keeps logging you out, and give scripts a token that lasts a year.</p>
   </li>

@@ -13,6 +13,7 @@ import SshLog from "./components/SshLog.vue";
 import SkillCheck from "./components/SkillCheck.vue";
 import Desinstalar from "./components/Desinstalar.vue";
 import StatusLine from "./components/StatusLine.vue";
+import ExitMessage from "./components/ExitMessage.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -32,5 +33,6 @@ export default {
     app.component("SkillCheck", SkillCheck);
     app.component("Desinstalar", Desinstalar);
     app.component("StatusLine", StatusLine);
+    app.component("ExitMessage", ExitMessage);
   },
 } satisfies Theme;
