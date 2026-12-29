@@ -135,6 +135,7 @@ Over SSH and inside tmux the status line is the cheapest way to see which sessio
 
 ## Related
 
+- [Claude usage limits](https://www.halit.org/posts/claude-usage-limits): what the percentages in the status line count
 - [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [Claude Code settings.json](/blog/claude-code-settings-json): the files a `statusLine` block can live in
 - [Claude Code notifications](/blog/claude-code-notifications): the hook that ships next to this status line

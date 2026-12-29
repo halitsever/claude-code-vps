@@ -140,6 +140,7 @@ Sources: Anthropic's pages on [waiting for a usage limit](https://code.claude.co
 
 ## Related
 
+- [Claude usage limits](https://www.halit.org/posts/claude-usage-limits): when they reset, and whether yours will last
 - [Change the model in Claude Code](/blog/claude-code-change-model): every way to switch, and what a mid-chat switch costs
 - [How to resume a Claude Code session](/blog/claude-code-resume-session): when the process has ended
 - [Claude Code over SSH](/blog/claude-code-ssh): sessions that survive a dropped connection
