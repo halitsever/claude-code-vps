@@ -14,6 +14,7 @@ import SkillCheck from "./components/SkillCheck.vue";
 import Desinstalar from "./components/Desinstalar.vue";
 import StatusLine from "./components/StatusLine.vue";
 import ExitMessage from "./components/ExitMessage.vue";
+import NotifyBuilder from "./components/NotifyBuilder.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -34,5 +35,6 @@ export default {
     app.component("Desinstalar", Desinstalar);
     app.component("StatusLine", StatusLine);
     app.component("ExitMessage", ExitMessage);
+    app.component("NotifyBuilder", NotifyBuilder);
   },
 } satisfies Theme;

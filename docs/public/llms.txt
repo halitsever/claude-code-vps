@@ -20,7 +20,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [Control Claude Code from your phone](https://projects.halit.org/claude-code-vps/claude-code-on-your-phone): SSH app, tmux on the server and an ntfy push
 - [Claude Code Remote Control](https://projects.halit.org/claude-code-vps/blog/claude-code-remote-control): setup from phone and browser, connection and login errors, turning it off, limits, and running it on a server
 - [How to install Claude Code on Linux](https://projects.halit.org/claude-code-vps/blog/install-claude-code-linux): native installer, apt, dnf, Alpine, Arch and npm
-- [Claude Code notifications](https://projects.halit.org/claude-code-vps/blog/claude-code-notifications): the Notification hook and a phone push through ntfy.sh
+- [Claude Code notifications](https://projects.halit.org/claude-code-vps/blog/claude-code-notifications): settings builder for sound, desktop, phone and terminal bell alerts when Claude is done or needs you
 - [Claude Code over SSH](https://projects.halit.org/claude-code-vps/blog/claude-code-ssh): key-only login, tmux, port forwarding, clipboard limits
 - [SSH port forwarding](https://projects.halit.org/claude-code-vps/blog/ssh-port-forwarding): builds the ssh -L, -R or -D command, with the error messages explained
 - [SSH port](https://projects.halit.org/claude-code-vps/blog/ssh-port): default port 22, how to connect to another port, and commands to change it on Ubuntu, Debian and Fedora
