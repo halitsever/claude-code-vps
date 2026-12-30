@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="docs/public/logo.svg" alt="Claude Code VPS logo" height="96" width="96"/>
-<br/>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Claude%20Code%20VPS">
+<img src="assets/readme-banner.webp" width="100%" alt="Claude Code VPS: remote Claude Code on an Ubuntu server"/>
 
 <p align="center">
 Run Claude Code on an Ubuntu VPS or any remote server. One command turns a blank Ubuntu server into a remote workstation for Claude Code:<br>
