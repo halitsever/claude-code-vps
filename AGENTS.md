@@ -26,7 +26,7 @@ claude-code-vps (`claude-vps`) is a Bash tool that sets up a fresh Ubuntu server
 - Commit subjects use conventional-commit style, in English, with no body or trailer.
 - Work on a branch and open a PR. The owner merges.
 - Don't add emoji to new text. Code comments are short, one line where possible, and explain why.
-- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the `title=` value of `api/repo-title` and the issue wrapper link may be corrected.
+- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the issue wrapper link may be corrected. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - The owner bumps `VERSION` and releases. Add user-facing changes under `## Unreleased` in `CHANGELOG.md`.
 
 ## Docs site
