@@ -42,7 +42,7 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>The command for each install on Mac, Windows and Linux, and the folders that stay behind.</p>
   </li>
   <li>
-    <a href="./claude-code-notifications">Claude Code notifications: get a push when it needs you</a>
+    <a href="./claude-code-notifications">Claude Code notifications: sound, desktop or phone when it is done</a>
     <p>The Notification hook, its timing, and a phone push through ntfy.sh.</p>
   </li>
   <li>
