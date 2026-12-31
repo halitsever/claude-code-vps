@@ -63,3 +63,24 @@ test_apps_skips_chrome_on_other_arches() {
   DRY_RUN=1 TARGET_USER=dev assert_ok step_apps
   assert_fail grep -q google-chrome-stable "$TMP/out"
 }
+
+test_user_step_survives_password_generation() {
+  stub id 'exit 1'
+  stub adduser 'exit 0'
+  stub usermod 'exit 0'
+  stub chpasswd 'cat >"$TMP_PASS"'
+  stub getent "echo dev:x:1000:1000::$TMP/home:/bin/bash"
+  export TMP_PASS=$TMP/pass
+  TARGET_USER=dev ASSUME_YES=1
+  assert_ok step_user
+  assert_ok grep -Eqx 'dev:[A-Za-z0-9]{20}' "$TMP_PASS"
+}
+
+test_dry_run_survives_a_user_that_does_not_exist_yet() {
+  stub id 'exit 1'
+  stub getent 'exit 2'
+  TARGET_USER=dev ASSUME_YES=1
+  DRY_RUN=1 assert_ok step_user
+  assert_eq "$(DRY_RUN=1 user_home dev)" /home/dev
+  DRY_RUN=0 assert_fail user_home dev
+}

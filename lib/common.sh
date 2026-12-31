@@ -61,4 +61,14 @@ as_user() {
   run runuser -l "$TARGET_USER" -c "$1"
 }
 
-user_home() { getent passwd "$1" | cut -d: -f6; }
+user_home() {
+  local entry
+  if entry=$(getent passwd "$1"); then
+    cut -d: -f6 <<<"$entry"
+  elif [[ $DRY_RUN == 1 ]]; then
+    # A dry run has not created the user, and an error here would end it halfway.
+    printf '/home/%s\n' "$1"
+  else
+    return 1
+  fi
+}
