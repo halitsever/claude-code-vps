@@ -16,6 +16,7 @@ import StatusLine from "./components/StatusLine.vue";
 import ExitMessage from "./components/ExitMessage.vue";
 import NotifyBuilder from "./components/NotifyBuilder.vue";
 import SetupCommand from "./components/SetupCommand.vue";
+import RemoteWays from "./components/RemoteWays.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -38,5 +39,6 @@ export default {
     app.component("ExitMessage", ExitMessage);
     app.component("NotifyBuilder", NotifyBuilder);
     app.component("SetupCommand", SetupCommand);
+    app.component("RemoteWays", RemoteWays);
   },
 } satisfies Theme;

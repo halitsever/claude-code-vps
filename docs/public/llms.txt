@@ -10,7 +10,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [Getting started](https://projects.halit.org/claude-code-vps/guide/getting-started): the one-command install and first login
 - [What gets installed](https://projects.halit.org/claude-code-vps/guide/what-it-installs): each setup step: packages, swap, SSH hardening, ufw, Plasma, xrdp, Docker, Chrome, Claude Code, dotfiles
 - [Remote desktop](https://projects.halit.org/claude-code-vps/guide/remote-desktop): connecting over RDP from any OS, directly or through an SSH tunnel
-- [Run Claude Code on a remote server](https://projects.halit.org/claude-code-vps/guide/claude-code): logging in on a headless server, tmux sessions and ntfy.sh phone notifications
+- [Run Claude Code on a remote server](https://projects.halit.org/claude-code-vps/guide/claude-code): three ways to use it (terminal with tmux, Claude desktop app over SSH, phone through Remote Control), with a command builder and login without a browser
 - [Keeping config in sync](https://projects.halit.org/claude-code-vps/guide/sync): capture, publish, sync and autosync
 - [CLI](https://projects.halit.org/claude-code-vps/reference/cli): every claude-vps command and option, plus install.sh variables
 - [Troubleshooting](https://projects.halit.org/claude-code-vps/reference/troubleshooting): black RDP screen, SSH lockout, claude not found and sync errors
