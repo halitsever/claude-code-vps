@@ -126,7 +126,9 @@ step_user() {
       pass=$(ask_secret "Password for $TARGET_USER (used for sudo and RDP login, empty = generate)")
     fi
     if [[ -z $pass ]]; then
-      pass=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 20)
+      # Not `tr </dev/urandom | head`: head stops first, tr gets SIGPIPE and pipefail ends the setup.
+      pass=$(head -c 512 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9')
+      pass=${pass:0:20}
       GENERATED_PASSWORD=$pass
     fi
     [[ $DRY_RUN == 1 ]] || printf '%s:%s\n' "$TARGET_USER" "$pass" | chpasswd
@@ -204,7 +206,7 @@ step_rdp() {
   apt_install xrdp xorgxrdp
   run adduser xrdp ssl-cert
   local before
-  before=$(md5sum /etc/xrdp/xrdp.ini 2>/dev/null)
+  before=$(md5sum /etc/xrdp/xrdp.ini 2>/dev/null || true)
   if [[ $DRY_RUN == 1 ]]; then
     info "would set xrdp port to $RDP_PORT"
   else

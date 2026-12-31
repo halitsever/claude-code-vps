@@ -5,6 +5,8 @@ Servers pick up a new version with `sudo claude-vps update`.
 ## Unreleased
 
 - Google Chrome is installed on arm64 servers too, from Google's apt repository.
+- Setup no longer stops at the user step when it generates the password (`--yes`, or an empty password).
+- `--dry-run` runs to the end on a server where the user does not exist yet.
 
 ## 0.4.0
 
