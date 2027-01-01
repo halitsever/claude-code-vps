@@ -1,6 +1,6 @@
 ---
-title: "Remote desktop"
-description: "Connect to a KDE Plasma desktop on your Claude Code VPS over RDP from Windows, macOS, Linux, iOS or Android, directly or through an SSH tunnel."
+title: "RDP to an Ubuntu VPS: Remote Desktop"
+description: "Connect to an Ubuntu VPS over RDP from Windows, Mac, Linux or a phone, run it through an SSH tunnel, and fix a closed port, a refused login or a black screen."
 ---
 
 # Remote desktop over RDP
@@ -27,16 +27,39 @@ With [Tailscale](https://tailscale.com) on the server and on your computer, conn
 RDP is encrypted, but a port open to the internet still gets scanned. If you installed with `--rdp-private`, or you just prefer it, tunnel it:
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-Then connect your RDP client to `localhost:3389`. Nothing but SSH is exposed.
+The command works in PowerShell too, since Windows 10 and 11 come with an SSH client. Keep the window open, then connect your RDP client to `localhost:13389`. Nothing but SSH is exposed.
 
 To close an RDP port you already opened:
 
 ```bash
 sudo ufw delete allow 53389/tcp
 ```
+
+## It does not connect, or the screen is black
+
+Test the port from your own computer first. In PowerShell on Windows:
+
+```powershell
+Test-NetConnection <server-ip> -Port 53389
+```
+
+On macOS and Linux:
+
+```bash
+nc -vz <server-ip> 53389
+```
+
+| What you see | What to check |
+| --- | --- |
+| The port is closed | `sudo ss -tlnp \| grep xrdp` and `sudo ufw status` on the server, then the firewall in your provider's panel |
+| The port is open, the login fails | xrdp wants the Linux password, not your SSH key. `sudo passwd <user>` sets a new one |
+| Black screen, then a disconnect | The last line of `~/.xsession` has to be `exec startplasma-x11` |
+| Black screen with an old session | `loginctl terminate-user $USER` ends it, with the programs in it |
+
+The logs are in `~/.xsession-errors` and `/var/log/xrdp-sesman.log`. [Troubleshooting](/reference/troubleshooting) has the other errors.
 
 ## Display tips
 
