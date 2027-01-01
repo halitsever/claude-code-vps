@@ -1,6 +1,6 @@
 ---
-title: "Удалённый рабочий стол"
-description: "Подключение к рабочему столу KDE Plasma на VPS с Claude Code по RDP из Windows, macOS, Linux, iOS или Android, напрямую или через SSH-туннель."
+title: "RDP на Ubuntu: рабочий стол VPS"
+description: "Как подключиться по RDP к Ubuntu на VPS из Windows, macOS, Linux или с телефона, настроить xrdp с KDE Plasma и что делать, если порт закрыт или экран чёрный."
 ---
 
 # Удалённый рабочий стол по RDP
@@ -16,23 +16,67 @@ description: "Подключение к рабочему столу KDE Plasma �
 | Android | Windows App или aRDP |
 | Linux | Remmina, в KDE также KRDC |
 
-Подключитесь к `<server-ip>:53389`. Если xrdp спросит тип сессии, выберите **Xorg**. Войдите под своим пользователем и паролем.
+## Подключиться к Ubuntu из Windows
+
+1. Нажмите `Win + R`, введите `mstsc` и нажмите Enter.
+2. В поле «Компьютер» введите `<server-ip>:53389`. Номер порта нужен, потому что установщик меняет стандартный 3389.
+3. При первом подключении Windows предупредит о сертификате. xrdp создаёт его сам, поэтому проверьте адрес сервера и продолжайте.
+4. В окне xrdp выберите сессию **Xorg**, введите пользователя и пароль Linux. Ключ SSH здесь не подходит.
+
+В остальных клиентах из таблицы адрес, порт и вход такие же.
+
+## Если на сервере ещё нет xrdp
+
+[Установщик](/ru/guide/getting-started) настраивает рабочий стол, порт и файрвол сам. Вручную на чистой Ubuntu Server то же самое выглядит так:
+
+```bash
+sudo apt install kde-plasma-desktop xrdp xorgxrdp
+sudo apt install plasma-session-x11 kwin-x11   # если apt не знает эти пакеты, пропустите
+sudo adduser xrdp ssl-cert
+echo 'exec startplasma-x11' > ~/.xsession
+sudo systemctl enable --now xrdp
+```
+
+В этом случае порт обычный, `3389`. Не открывайте его всему интернету, подключайтесь через туннель из следующего раздела.
 
 ## Через SSH-туннель
 
 RDP шифруется, но открытый в интернет порт всё равно постоянно сканируют. Если вы ставили с `--rdp-private` или просто так спокойнее, пустите RDP через туннель:
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-Затем подключите RDP-клиент к `localhost:3389`. Снаружи будет доступен только SSH.
+Команда работает и в PowerShell: клиент SSH есть в Windows 10 и 11. Окно не закрывайте. Затем подключите RDP-клиент к `localhost:13389`. Снаружи будет доступен только SSH.
 
 Закрыть уже открытый порт RDP можно так:
 
 ```bash
 sudo ufw delete allow 53389/tcp
 ```
+
+## Не подключается или чёрный экран
+
+Сначала проверьте порт со своего компьютера. В Windows откройте PowerShell:
+
+```powershell
+Test-NetConnection <server-ip> -Port 53389
+```
+
+В macOS и Linux:
+
+```bash
+nc -vz <server-ip> 53389
+```
+
+| Что видите | Что проверить |
+| --- | --- |
+| Порт закрыт | На сервере `sudo ss -tlnp \| grep xrdp` и `sudo ufw status`, потом файрвол в панели провайдера |
+| Порт открыт, пароль не подходит | Нужен пароль Linux, его меняет `sudo passwd <user>` |
+| Чёрный экран, затем отключение | Последняя строка `~/.xsession` должна быть `exec startplasma-x11` |
+| Чёрный экран при старой сессии | `loginctl terminate-user $USER` закроет её вместе с программами |
+
+Логи лежат в `~/.xsession-errors` и `/var/log/xrdp-sesman.log`. Остальные ошибки собраны на странице [«Решение проблем»](/ru/reference/troubleshooting).
 
 ## Советы по изображению
 
