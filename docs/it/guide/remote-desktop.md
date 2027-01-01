@@ -23,10 +23,10 @@ Collegati a `<server-ip>:53389`. Se xrdp chiede il tipo di sessione, scegli **Xo
 RDP è cifrato, ma una porta aperta su internet viene comunque scansionata di continuo. Se hai installato con `--rdp-private`, o se semplicemente preferisci, usa un tunnel:
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-Poi collega il client RDP a `localhost:3389`. Su internet resta esposto solo SSH.
+Poi collega il client RDP a `localhost:13389`. Su internet resta esposto solo SSH.
 
 Per chiudere una porta RDP già aperta:
 
