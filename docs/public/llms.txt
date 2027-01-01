@@ -27,7 +27,7 @@ Install on a fresh server, as root: `curl -fsSL https://raw.githubusercontent.co
 - [SSH config file](https://projects.halit.org/claude-code-vps/blog/ssh-config): paste ~/.ssh/config to see which settings a host gets, with examples for jump hosts, GitHub accounts and Windows
 - [chmod 777](https://projects.halit.org/claude-code-vps/blog/chmod-777): what it does, the mode to use instead, and how to undo chmod -R 777
 - [SSH "Permission denied (publickey)"](https://projects.halit.org/claude-code-vps/blog/ssh-permission-denied-publickey): paste the output of ssh -v to find the cause, with fixes for servers, AWS and GitHub
-- [Send push notifications with ntfy](https://projects.halit.org/claude-code-vps/blog/ntfy-notifications): curl, topics, priorities, limits, Docker
+- [ntfy notifications](https://projects.halit.org/claude-code-vps/blog/ntfy-notifications): command builder for curl, Python and Node.js, Docker Compose with users and access tokens, why ntfy.sh answers 403 to websites
 - [ntfy vs Gotify](https://projects.halit.org/claude-code-vps/blog/ntfy-vs-gotify): two push servers compared
 - [Install Docker on Ubuntu Server](https://projects.halit.org/claude-code-vps/blog/install-docker-ubuntu-server): docker.io or docker-ce, the docker group and ufw
 - [Install Google Chrome on Ubuntu](https://projects.halit.org/claude-code-vps/blog/install-chrome-ubuntu-server): .deb or apt repository on 24.04 and 26.04, ARM64, updates, apt errors and headless mode

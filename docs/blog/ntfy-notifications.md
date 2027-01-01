@@ -1,118 +1,140 @@
 ---
-title: "Send Push Notifications From Any Script With ntfy"
+title: "ntfy Notifications: curl, Python and Docker Setup"
 titleTemplate: false
-description: "Send ntfy notifications from a shell script with one curl line: topics, titles, priorities and tags, the ntfy.sh limits, and self-hosting ntfy with Docker."
+description: "Build an ntfy command for curl, Python or Node.js with title, priority and delay. Then run your own ntfy server with Docker, users and access tokens."
 date: 2026-11-28
 faq:
+  - q: "What is ntfy?"
+    a: "ntfy, said like notify, is a free and open-source service that turns an HTTP request into a push notification on your phone or desktop. You can use the public server ntfy.sh or run your own."
   - q: "Do I need an account to use ntfy.sh?"
     a: "No. You pick a topic name, subscribe to it in the app and publish to it with an HTTP POST. Because there is no sign-up, the topic name acts as the password."
   - q: "How many ntfy notifications can I send for free?"
-    a: "ntfy.sh allows 250 messages a day per visitor by default, with a request bucket of 60 that refills at one request every 5 seconds. Messages can be up to 4,096 bytes."
-  - q: "Can I self-host ntfy with Docker?"
-    a: "Yes. The binwiederhier/ntfy image runs with docker run -p 80:80 binwiederhier/ntfy serve. Map /var/cache/ntfy for the message cache and /etc/ntfy for server.yml."
+    a: "ntfy.sh allows 250 messages a day by default. You can send 60 requests at once, and after that one more every 5 seconds. A message can be up to 4,096 bytes."
+  - q: "Can I send to ntfy.sh from JavaScript on my website?"
+    a: "No. Since December 2026 ntfy.sh answers 403 to messages sent from other websites. Send them from your backend, or run your own ntfy server, which has no such rule."
   - q: "Does ntfy work on iPhone?"
-    a: "Yes. ntfy has apps for Android, on Google Play and F-Droid, and for iOS on the App Store, plus a web app."
+    a: "Yes, there is an app in the App Store. With your own server, set upstream-base-url to https://ntfy.sh, or messages can arrive hours late on an iPhone."
 ---
 
-# Using ntfy to push alerts from your scripts to your phone
+# ntfy notifications from your scripts to your phone
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 1 January 2027</p>
 
-[ntfy](https://ntfy.sh) sends a push notification to your phone from anything that can make an HTTP request. There is no account to create and no SDK to install: you pick a topic, subscribe to it in the app, and POST a message to it. claude-code-vps uses it so Claude Code can tell you when it is waiting; the same line works for backups, deploys and cron jobs.
+[ntfy](https://ntfy.sh) sends a push notification to your phone from anything that can make an HTTP request. Subscribe to a topic in the app, then post a message to the same topic. Fill in the fields and copy the code:
 
-Facts below come from the [ntfy docs](https://docs.ntfy.sh/publish/), checked on 28 November 2026.
+<NtfyBuilder />
 
-## The one line
+The facts on this page come from the [ntfy docs](https://docs.ntfy.sh/publish/), read on 1 January 2027.
+
+## How ntfy works
 
 ```bash
 curl -d "Backup finished" ntfy.sh/my-topic
 ```
 
-The request body is the message, and the path is the topic. Topics do not need to be created first.
+The path is the topic and the body is the message. You don't create a topic first, it exists as soon as someone uses it. On your phone, install ntfy from Google Play, F-Droid or the App Store, press the plus sign and type the same topic. The web app at ntfy.sh works too.
 
-## Picking a topic
-
-ntfy's docs say it directly: "Since there is no sign-up, the topic is essentially a password." Topic names on ntfy.sh are public, so anyone who knows yours can read and send messages. Names may use letters, numbers, `_` and `-`, up to 64 characters.
-
-Generate something long and random:
+On ntfy.sh anyone who knows a topic can read it and write to it. That is why the builder starts with a long random name. Keep it out of your repository:
 
 ```bash
-echo "claude-$(tr -dc 'a-z0-9' </dev/urandom | head -c 12)"
+mkdir -p ~/.config
+echo "alerts-$(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 16)" > ~/.config/ntfy-topic
+chmod 600 ~/.config/ntfy-topic
 ```
 
-Then keep it out of your repository. claude-code-vps stores it in `~/.claude/ntfy-topic` with mode 600 and reads it at run time, so the settings file that calls the hook can be public.
+## Priority, tags and delay
 
-## Subscribing on your phone
-
-Install the ntfy app (Android on Google Play or F-Droid, iOS on the App Store), add a subscription and enter the topic. The web app at ntfy.sh works too.
-
-## Titles, priorities and tags
-
-Headers turn a plain message into something easier to scan:
-
-```bash
-curl \
-  -H "Title: Claude Code" \
-  -H "Priority: high" \
-  -H "Tags: robot" \
-  -d "Claude needs your permission" \
-  ntfy.sh/my-topic
-```
-
-| Priority | Name | On the phone |
+| Priority | Name | On an Android phone |
 | --- | --- | --- |
-| 5 | `max` / `urgent` | Really long vibration bursts, sound and a pop-over |
-| 4 | `high` | Long vibration burst, sound and a pop-over |
+| 5 | `urgent` | Very long vibration, sound, pop-over |
+| 4 | `high` | Long vibration, sound, pop-over |
 | 3 | `default` | Short vibration and sound |
-| 2 | `low` | No sound; shows when you pull the drawer down |
-| 1 | `min` | No sound, under "Other notifications" |
+| 2 | `low` | Silent, in the drawer |
+| 1 | `min` | Silent, under "Other notifications" |
 
-A tag that matches an emoji short code, like `robot` or `warning`, is shown as that emoji. Other tags appear below the notification.
+- **Tags:** a tag that is an emoji short code, such as `warning` or `white_check_mark`, shows as that emoji. Any other tag shows as text.
+- **Delay:** from 10 seconds to 3 days. Write `30m`, `tomorrow, 9am` or a Unix timestamp. Clock times use the server's time zone unless you add a header such as `Timezone: Europe/Berlin`.
+- **Click:** the address that opens when you tap the notification.
 
-## A notifier for any script
+## One notify command for every script
 
-Wrap the call once and use it everywhere:
+Save this as `~/bin/notify` and make it executable with `chmod +x ~/bin/notify`:
 
 ```bash
 #!/usr/bin/env bash
-# ~/bin/notify: notify "message" [title]
+# notify "message" [title]
 topic=$(cat ~/.config/ntfy-topic 2>/dev/null) || exit 0
-curl -s -m 5 -H "Title: ${2:-$(hostname)}" -d "$1" "https://ntfy.sh/$topic" >/dev/null || true
+curl -fsS -m 5 -H "Title: ${2:-$(hostname)}" --data-raw "$1" "https://ntfy.sh/$topic" >/dev/null || true
 ```
+
+Then use it after any command:
 
 ```bash
-./long-migration.sh && notify "Migration done" || notify "Migration failed" "db01"
+if ./backup.sh; then notify "Backup done"; else notify "Backup failed" "db01"; fi
 ```
 
-The `-m 5` timeout and `|| true` make sure a slow network never fails the job you were reporting on. This is the same shape as the [Claude Code Notification hook](/blog/claude-code-notifications), which reads Claude's message from stdin with `jq` instead of taking an argument.
+`-m 5` and `|| true` keep a slow network from failing the job you report on. `--data-raw` matters when a message starts with `@`, because `-d` would read it as a file name.
 
-## Limits on ntfy.sh
+[Claude Code notifications](/blog/claude-code-notifications) uses the same idea to tell you when Claude is waiting for an answer.
 
-The public server has defaults that are easy to stay under for personal alerts:
+## Run ntfy with Docker Compose
 
-- Messages up to 4,096 bytes. Longer ones become attachments.
-- A bucket of 60 requests that refills at one request every 5 seconds.
-- 250 messages a day per visitor on ntfy.sh.
-- Attachments up to 2 MB on ntfy.sh.
-- Messages are cached on the server for 12 hours by default, so a phone that was offline still gets them. Send `-H "Cache: no"` to skip the cache.
+Your own server has no shared topics, and you decide who may read and write. Save this as `compose.yml`:
 
-ntfy.sh also sells paid tiers with higher limits.
+```yaml
+services:
+  ntfy:
+    image: binwiederhier/ntfy
+    command: serve
+    restart: unless-stopped
+    environment:
+      NTFY_BASE_URL: https://ntfy.example.com
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
+      NTFY_AUTH_DEFAULT_ACCESS: deny-all
+      NTFY_BEHIND_PROXY: "true"
+      NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
+    volumes:
+      - ./data:/var/lib/ntfy
+    ports:
+      - "127.0.0.1:8080:80"
+```
 
-## Self-hosting ntfy with Docker
+- `deny-all` closes every topic until you give someone access.
+- The port is open on the server itself only. Put nginx or Caddy with HTTPS in front of it. Ports that Docker publishes on all addresses go around ufw, see [Docker on Ubuntu Server](/blog/install-docker-ubuntu-server).
+- `NTFY_UPSTREAM_BASE_URL` is for iPhones. Your server tells ntfy.sh that there is a new message, without its text, and the phone fetches it from you. Without this line, a message can take hours to arrive.
 
-If you would rather not use a public server, the same API runs on your own box:
+## Add a user and an access token
+
+With the container running, make an admin for yourself and a user that can only send:
 
 ```bash
-docker run -d --name ntfy \
-  -v /var/cache/ntfy:/var/cache/ntfy \
-  -p 8080:80 \
-  binwiederhier/ntfy \
-  serve --cache-file /var/cache/ntfy/cache.db
+docker compose exec ntfy ntfy user add --role=admin me
+docker compose exec ntfy ntfy user add backup
+docker compose exec ntfy ntfy access backup alerts write-only
+docker compose exec ntfy ntfy token add backup
 ```
 
-The image is built for amd64, armv6, armv7 and arm64. It ships without `/etc/ntfy/server.yml`; to configure access control or a base URL, write one from the [template on GitHub](https://github.com/binwiederhier/ntfy/blob/main/server/server.yml) and mount `/etc/ntfy`. Point your scripts at `http://your-server:8080/my-topic`, and add the server in the app's settings.
+The last command prints a token that starts with `tk_`. Scripts send it in a header:
 
-On a server set up by claude-code-vps, keep in mind that ports published by Docker bypass ufw rules, as Docker's own docs warn. Bind to `127.0.0.1:8080:80` and put a reverse proxy in front, or reach it over Tailscale. [Install Docker on Ubuntu Server](/blog/install-docker-ubuntu-server) has more on that.
+```bash
+curl -fsS -H "Authorization: Bearer $NTFY_TOKEN" -d "It works" https://ntfy.example.com/alerts
+```
+
+A token can do almost everything its user can, so give each script a user with few rights, not your admin. `ntfy access` lists who may do what, and `ntfy token list` shows the tokens. In the phone app, add your server and log in as the admin.
+
+## When no notification arrives
+
+| What you see | What it means |
+| --- | --- |
+| curl prints nothing | Without `-f`, curl ends with success even when the server refuses. Use `-fsS`. |
+| 403 from a web page | ntfy.sh takes no messages from other websites. |
+| 403 from a script | Your server asks for a user or a token with write access. |
+| 429 | Too many requests. Wait, or send fewer messages. |
+| The message became a file | It was over 4,096 bytes. |
+| Hours late on an iPhone | Your own server has no upstream address. |
+
+The 403 for websites is new. ntfy.sh [closed publishing from other sites](https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/) in December 2026 because of abuse. Scripts, servers and the apps are not affected. In a browser it looks like a CORS error, so older JavaScript examples that call ntfy.sh from a page no longer work.
 
 ## FAQ
 

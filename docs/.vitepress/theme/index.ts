@@ -17,6 +17,7 @@ import ExitMessage from "./components/ExitMessage.vue";
 import NotifyBuilder from "./components/NotifyBuilder.vue";
 import SetupCommand from "./components/SetupCommand.vue";
 import RemoteWays from "./components/RemoteWays.vue";
+import NtfyBuilder from "./components/NtfyBuilder.vue";
 import "./style.css";
 import "./landing.css";
 
@@ -40,5 +41,6 @@ export default {
     app.component("NotifyBuilder", NotifyBuilder);
     app.component("SetupCommand", SetupCommand);
     app.component("RemoteWays", RemoteWays);
+    app.component("NtfyBuilder", NtfyBuilder);
   },
 } satisfies Theme;
