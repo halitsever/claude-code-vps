@@ -70,8 +70,8 @@ Notes on running Claude Code away from your laptop, written from the [claude-cod
     <p>Key-only login, sessions that survive a disconnect, port forwarding and clipboard limits.</p>
   </li>
   <li>
-    <a href="./ntfy-notifications">Send push notifications from any script with ntfy</a>
-    <p>One curl line, topics, priorities, ntfy.sh limits and Docker self-hosting.</p>
+    <a href="./ntfy-notifications">ntfy notifications from your scripts to your phone</a>
+    <p>Build the command for curl, Python or Node.js, and run your own server with Docker, users and tokens.</p>
   </li>
   <li>
     <a href="./ntfy-vs-gotify">ntfy vs Gotify: which push server for your scripts?</a>
