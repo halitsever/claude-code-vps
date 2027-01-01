@@ -23,10 +23,10 @@ Sunucuda RDP ile bağlanılan tam bir KDE Plasma oturumu çalışır. Oturum sen
 RDP bağlantısı şifrelidir. Ama internete açık bir port yine de sürekli taranır. `--rdp-private` ile kurduysan ya da portu açık bırakmak istemiyorsan SSH tüneli kullan:
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-Sonra RDP istemcini `localhost:3389` adresine bağla. Bu şekilde dışarıya sadece SSH açık kalır.
+Sonra RDP istemcini `localhost:13389` adresine bağla. Bu şekilde dışarıya sadece SSH açık kalır.
 
 Daha önce açtığın RDP portunu kapatmak için:
 

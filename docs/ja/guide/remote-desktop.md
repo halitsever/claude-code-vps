@@ -23,10 +23,10 @@ description: "Windows、macOS、Linux、iOS、Android から RDP で Claude Code
 RDP の通信は暗号化されていますが、インターネットに開いたポートはスキャンの対象になります。`--rdp-private` でインストールした場合や、より安全にしたい場合は、トンネルを使います。
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-そのうえで、RDP クライアントから `localhost:3389` に接続します。外に開いているのは SSH だけになります。
+そのうえで、RDP クライアントから `localhost:13389` に接続します。外に開いているのは SSH だけになります。
 
 すでに開けてある RDP のポートを閉じるには、次を実行します。
 

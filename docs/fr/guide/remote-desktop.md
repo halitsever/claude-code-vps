@@ -1,6 +1,6 @@
 ---
-title: "Bureau à distance"
-description: "Connectez-vous en RDP au bureau KDE Plasma de votre VPS Claude Code depuis Windows, macOS, Linux, iOS ou Android, en direct ou par un tunnel SSH."
+title: "Ubuntu en RDP : bureau à distance sur un VPS"
+description: "Ouvrez le bureau d'un VPS Ubuntu en RDP depuis Windows, Mac, Linux ou un téléphone, par tunnel SSH si besoin, et réglez un port fermé ou un écran noir."
 ---
 
 # Bureau à distance via RDP
@@ -18,21 +18,51 @@ Le serveur fait tourner une session KDE Plasma complète, accessible en RDP. Ell
 
 Connectez-vous à `<server-ip>:53389`. Si xrdp demande un type de session, choisissez **Xorg**. Entrez ensuite le nom et le mot de passe de votre utilisateur.
 
+## Se connecter depuis Windows
+
+1. Appuyez sur `Win + R`, tapez `mstsc` et validez avec Entrée.
+2. Dans « Ordinateur », saisissez `<server-ip>:53389`. Le port est nécessaire, car l'installateur n'utilise pas le port 3389 habituel.
+3. La première fois, Windows affiche un avertissement sur le certificat. xrdp le crée lui-même. Vérifiez l'adresse, puis continuez.
+4. Dans la fenêtre xrdp, choisissez **Xorg** et entrez l'utilisateur et le mot de passe du serveur. Une clé SSH ne sert pas ici.
+
 ## Par un tunnel SSH
 
 RDP est chiffré, mais un port ouvert sur Internet est quand même scanné en permanence. Si vous avez installé avec `--rdp-private`, ou si vous préférez simplement, passez par un tunnel :
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-Connectez ensuite votre client RDP à `localhost:3389`. Seul SSH est exposé sur Internet.
+La commande marche aussi dans PowerShell, car Windows 10 et 11 ont un client SSH. Laissez la fenêtre ouverte. Connectez ensuite votre client RDP à `localhost:13389`. Seul SSH est exposé sur Internet.
 
 Pour fermer un port RDP déjà ouvert :
 
 ```bash
 sudo ufw delete allow 53389/tcp
 ```
+
+## Connexion impossible ou écran noir
+
+Testez d'abord le port depuis votre ordinateur. Sous Windows, dans PowerShell :
+
+```powershell
+Test-NetConnection <server-ip> -Port 53389
+```
+
+Sous macOS et Linux :
+
+```bash
+nc -vz <server-ip> 53389
+```
+
+| Ce que vous voyez | Ce qu'il faut vérifier |
+| --- | --- |
+| Le port est fermé | `sudo ss -tlnp \| grep xrdp` et `sudo ufw status` sur le serveur, puis le pare-feu de l'hébergeur |
+| Le port est ouvert, mais la connexion est refusée | xrdp demande le mot de passe Linux. `sudo passwd <user>` en définit un nouveau |
+| Écran noir, puis déconnexion | La dernière ligne de `~/.xsession` doit être `exec startplasma-x11` |
+| Écran noir avec une ancienne session | `loginctl terminate-user $USER` la ferme, avec ses programmes |
+
+Les journaux sont dans `~/.xsession-errors` et `/var/log/xrdp-sesman.log`. Les autres erreurs sont sur la page [Dépannage](/fr/reference/troubleshooting).
 
 ## Conseils d'affichage
 

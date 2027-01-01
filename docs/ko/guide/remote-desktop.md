@@ -23,10 +23,10 @@ description: "Windows, macOS, Linux, iOS, Android에서 RDP로 Claude Code VPS�
 RDP는 암호화되지만, 인터넷에 열린 포트는 계속 스캔을 당합니다. `--rdp-private`로 설치했거나 포트를 열어 두고 싶지 않다면 SSH 터널을 쓰세요.
 
 ```bash
-ssh -N -L 3389:localhost:53389 dev@<server-ip>
+ssh -N -L 13389:localhost:53389 dev@<server-ip>
 ```
 
-그다음 RDP 클라이언트로 `localhost:3389`에 접속합니다. 외부에는 SSH 포트만 열려 있게 됩니다.
+그다음 RDP 클라이언트로 `localhost:13389`에 접속합니다. 외부에는 SSH 포트만 열려 있게 됩니다.
 
 이미 열어 둔 RDP 포트를 닫으려면 다음을 실행합니다.
 
