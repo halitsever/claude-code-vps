@@ -127,4 +127,10 @@ claude update
 
 <Faq />
 
+## Related
+
+- [Claude Code terminal vs desktop app](https://www.halit.org/posts/claude-code-terminal-vs-desktop): memory and starting context measured on one Mac
+- [Claude Cowork vs Claude Code](https://www.halit.org/posts/claude-cowork-vs-claude-code): which one fits which job
+- [Claude Code pricing](https://www.halit.org/posts/claude-code-pricing): what each plan includes
+
 <p class="post-meta">Checked with Claude Code 2.1.358 and Anthropic's docs for <a href="https://code.claude.com/docs/en/desktop-ssh">SSH sessions</a>, <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> and <a href="https://code.claude.com/docs/en/authentication">login</a> on 1 January 2027.</p>
